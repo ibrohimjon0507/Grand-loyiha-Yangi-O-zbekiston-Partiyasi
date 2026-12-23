@@ -62,8 +62,12 @@ $("nav").onclick = () => menu(false);
 document.onkeydown = (e) => {
   if (e.key === "Escape") menu(false);
 };
+let pending = 0;
 async function api(action, data = {}) {
+  pending++;
   $("#loading").hidden = false;
+  const button = dialog.open ? dialog.querySelector("form .primary") : null;
+  button?.setAttribute("aria-busy","true");
   try {
     let r = await fetch("/api/grant", {
       method: "POST",
@@ -74,7 +78,8 @@ async function api(action, data = {}) {
     if (!r.ok) throw Error(v.error || "Amal bajarilmadi");
     return v;
   } finally {
-    $("#loading").hidden = true;
+    button?.removeAttribute("aria-busy");
+    $("#loading").hidden = --pending === 0;
   }
 }
 function fail(e) {
@@ -142,10 +147,37 @@ $("#play").onclick = () => {
   show(slide);
 };
 play();
+let photoRequest = 0;
+async function changePhoto(name) {
+  const request = ++photoRequest;
+  const current = $(".cover"), hero = $("#hero");
+  const url = name + ".webp";
+  hero.removeAttribute("aria-busy");
+  if(current.getAttribute("src") === url) return;
+  const next = new Image();
+  next.className = "cover";
+  next.alt = "";
+  next.src = url;
+  hero.setAttribute("aria-busy","true");
+  try {
+    await next.decode();
+    if (request !== photoRequest) return;
+    current.before(next);
+    current.classList.add("outgoing");
+    current.classList.remove("cover");
+    setTimeout(()=>current.remove(),600);
+  } catch {
+    // Keep the last successfully decoded photograph on slow or failed connections.
+  } finally {
+    if(request === photoRequest) hero.removeAttribute("aria-busy");
+  }
+}
 function show(i) {
   slide = (i + 3) % 3;
   let [img, title, desc] = slides[slide];
-  $(".cover").src = img + ".webp";
+  changePhoto(img);
+  $("#count").textContent = "0" + (slide+1) + " / 03";
+  title = title.replace("<br>","<br><em>") + "</em>";
   let action = account?.draft
     ? "Davom ettirish"
     : config.open
@@ -167,7 +199,7 @@ function show(i) {
   $("#dots").innerHTML = slides
     .map(
       (s, j) =>
-        `<button class="${j === slide ? "active" : ""}" aria-label="${j + 1}-slayd" aria-pressed="${j === slide}"></button>`,
+        `<button class="${j === slide ? "active" : ""}" aria-label="${j + 1}-slayd" aria-pressed="${j === slide}"><img alt="" src="${s[0]}.webp" fetchpriority="low"></button>`,
     )
     .join("");
   all("#dots button").forEach((b, j) => (b.onclick = () => show(j)));
@@ -645,7 +677,14 @@ function wizard(index) {
           account.draft = copy;
         } else localStorage.setItem("draft", JSON.stringify(copy));
       });
-    await saving;
+    const status = $("#saved");
+    if(status){
+      status.textContent="Saqlanmoqda…";
+      status.setAttribute("aria-busy","true");
+    }
+    try { await saving; }
+    catch(e) { if(status) status.textContent="Saqlanmadi"; throw e; }
+    finally {status?.removeAttribute("aria-busy");}
     if ($("#saved"))
       $("#saved").textContent = "Saqlandi · " + new Date().toLocaleTimeString();
   }
@@ -689,12 +728,12 @@ function wizard(index) {
     ][i]();
     modal(
       `${i + 1}/7 · ${steps[i]}`,
-      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Mahalliy qoralama. Haqiqiy shaxsiy ma’lumot kiritmang.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlash", "link")}${submit(i < 6 ? "Davom etish" : account && config.open ? "Yuborish" : "Tekshirish")}</div><small id="saved"></small></form>`,
+      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Mahalliy qoralama. Haqiqiy shaxsiy ma’lumot kiritmang.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlash", "link")}${submit(i < 6 ? "Davom etish" : account && config.open ? "Yuborish" : "Tekshirish")}</div><small role="status" id="saved"></small></form>`,
     );
     read();
     $("#draft").oninput = () => {
       read();
-      $("#saved").textContent = "O‘zgarishlar saqlanmoqda…";
+      $("#saved").textContent = "O‘zgarishlar hali saqlanmadi";
     };
     auto = setInterval(() => persist().catch(fail), 15000);
     async function go(j) {
@@ -777,7 +816,7 @@ async function init() {
     $("#contact").textContent = "Server bilan bog‘lanib bo‘lmadi.";
   }
   stats();
-  show(slide);
+  if (config.open || config.closed || account || config.year!==2027) show(slide);
   results();
 }
 stats();
@@ -934,3 +973,27 @@ function manage(row, factor) {
     modal("Saqlandi", esc(code));
   });
 }
+
+// Reveal content immediately after the initial photo and a brief brand animation.
+const intro = $("#intro");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
+Promise.race([
+  Promise.all([$(".cover").decode().catch(()=>{}),delay(reducedMotion?0:650)]),
+  delay(1900)
+]).then(()=>{
+  intro.classList.add("done");
+  setTimeout(()=>intro.remove(),400);
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries=>{
+      for (const entry of entries) if(entry.isIntersecting){
+        entry.target.classList.add("arrive");
+        observer.unobserve(entry.target);
+      }
+    });
+    all(".stat,.card,#steps article,.docs > *,#faq details").forEach((el,i)=>{
+      el.style.setProperty("--lag",(i%3)*65+"ms");
+      observer.observe(el);
+    });
+  }
+});

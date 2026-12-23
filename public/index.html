@@ -13,7 +13,12 @@
     <link rel="preload" as="image" href="/yoshlar.webp" />
   </head>
   <body>
-    <div id="loading"></div>
+    <div id="intro" role="status">
+      <div class="symbol"><img src="/logo.svg" width="64" height="60" alt="" /></div>
+      <strong>O‘zimizning O‘zbekiston</strong>
+      <span>Grantlar platformasi yuklanmoqda…</span>
+    </div>
+    <div id="loading" hidden></div>
     <header>
       <div class="wrap bar">
         <a href="#" class="brand"
@@ -44,9 +49,9 @@
     <main class="wrap">
       <section id="hero" aria-label="Tanlov karuseli" tabindex="0">
         <img class="cover" src="yoshlar.webp" fetchpriority="high" alt="" />
-        <div id="copy"></div>
+        <div class="silk"></div><div id="copy"></div>
         <div class="controls">
-          <div id="dots"></div>
+          <div id="dots"></div><span id="count"></span>
           <button id="play" aria-label="Karuselni to‘xtatish"></button>
           <button id="prev" aria-label="Oldingi slayd" data-i="left"></button
           ><button id="next" aria-label="Keyingi slayd" data-i="right"></button>
