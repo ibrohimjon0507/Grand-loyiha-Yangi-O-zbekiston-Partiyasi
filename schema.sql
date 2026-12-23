@@ -12,3 +12,7 @@ CREATE TABLE IF NOT EXISTS audit(actor text,action text,ref text,at_time timesta
 CREATE TABLE IF NOT EXISTS publications(year int,code text primary key,title text,region text,grant_type text,score numeric,amount bigint);
 CREATE TABLE IF NOT EXISTS certificates(code text primary key,valid boolean);
 CREATE TABLE IF NOT EXISTS appeals(id text primary key,code text,body text,decision text,created bigint);
+CREATE TABLE IF NOT EXISTS awards(code text primary key,year int,amount bigint,protocol text,contract text,accepted boolean default false);
+CREATE TABLE IF NOT EXISTS reports(id text primary key,code text,kind text,body text,submitted bigint,review text);
+CREATE TABLE IF NOT EXISTS payments(bank_id text primary key,code text,part int,amount bigint,creator text,approved_by text,proof text);
+CREATE TABLE IF NOT EXISTS opinions(appeal text,actor text,decision text,primary key(appeal,actor));

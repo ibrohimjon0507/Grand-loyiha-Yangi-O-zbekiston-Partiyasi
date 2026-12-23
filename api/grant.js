@@ -1,3 +1,4 @@
+import { workflow } from "../lib/workflow.js";
 import postgres from "postgres";
 import {
   randomBytes,
@@ -181,6 +182,14 @@ export default async function handler(req, res) {
         state.account = {
           phone: user,
           staff: role,
+          award: a
+            ? (
+                await db`select amount,contract from awards where code=${a.code}`
+              )[0]
+            : null,
+          payments: a
+            ? await db`select part,amount,approved_by is not null as paid from payments where code=${a.code}`
+            : [],
           draft: draft?.data,
           submission: a,
           invites,
@@ -203,6 +212,16 @@ export default async function handler(req, res) {
       if (action === "help") {
         requireThat(text(b.message));
         await q`insert into tickets values(${key},${year},${user},${b.message},null)`;
+        return { code: key };
+      }
+      if (action === "report") {
+        requireThat(
+          text(b.message) && ["Oylik", "Oraliq", "Yakuniy"].includes(b.kind),
+        );
+        let [w] =
+          await q`select a.code from applications a join awards w using(code) where a.year=${year} and a.phone=${user} and w.contract is not null`;
+        requireThat(w);
+        await q`insert into reports values(${key},${w.code},${b.kind},${b.message},${now},null)`;
         return { code: key };
       }
       if (action === "appeal") {
@@ -324,9 +343,21 @@ export default async function handler(req, res) {
           return {
             rows: await q`select a.code,a.anonymous,x.stage from applications a join assignments x using(code) where a.year=${year} and x.expert=${user} and x.points is null`,
           };
+        if (role === "appeals")
+          return {
+            rows: await q`select x.code,x.id,x.body as title from appeals x join applications a using(code) where year=${year} and x.decision is null and not exists(select 1 from opinions o where o.actor=${user} and o.appeal=x.id)`,
+          };
+        if (role === "coordinator")
+          return {
+            rows: await q`select r.code,r.id,r.body as title,r.kind as status from reports r join applications a using(code) where year=${year} and r.review is null`,
+          };
+        if (role === "finance")
+          return {
+            rows: await q`select w.code,w.amount,w.contract as title,coalesce((select json_agg(json_build_object('bank',p.bank_id,'part',p.part,'amount',p.amount,'proof',p.proof,'paid',p.approved_by is not null)) from payments p where p.code=w.code),'[]') as payments from awards w where w.year=${year} and w.contract is not null`,
+          };
         requireThat(["office", "chair", "auditor"].includes(role));
         let rows =
-          await q`select code,status,amount,data->>'title' as title,regional,final from applications where year=${year} order by regional desc nulls last`;
+          await q`select code,status,amount,data->>'title' as title,regional,final from applications where year=${year} order by regional+final desc nulls last,regional desc nulls last`;
         return {
           rows,
           tickets:
@@ -345,6 +376,21 @@ export default async function handler(req, res) {
       let [a] =
         await q`select * from applications where year=${year} and code=${code} for update`;
       requireThat(a && state.closed);
+      if (["finance", "chair", "coordinator", "appeals"].includes(role))
+        return workflow({
+          q,
+          role,
+          user,
+          action,
+          a,
+          year,
+          now,
+          requireThat,
+          notify,
+          text,
+          b,
+          key,
+        });
       if (role === "office") {
         if (action === "inspect") return { data: a.data };
         if (
@@ -423,14 +469,12 @@ export default async function handler(req, res) {
     res.json(data || { ok: true });
   } catch (e) {
     let conflict = e.code === "23505";
-    res
-      .status(e.status || (conflict ? 409 : 500))
-      .json({
-        error: e.status
-          ? e.message
-          : conflict
-            ? "Takroriy ishtirok yoki yozuv"
-            : "So‘rov bajarilmadi. Ma’lumotlarni tekshiring.",
-      });
+    res.status(e.status || (conflict ? 409 : 500)).json({
+      error: e.status
+        ? e.message
+        : conflict
+          ? "Takroriy ishtirok yoki yozuv"
+          : "So‘rov bajarilmadi. Ma’lumotlarni tekshiring.",
+    });
   }
 }

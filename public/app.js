@@ -125,6 +125,23 @@ const slides = [
     "Yakka tartibda yoki 2–5 kishilik jamoa bilan ishtirok eting.",
   ],
 ];
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function play() {
+  let b = $("#play");
+  b.setAttribute(
+    "aria-label",
+    paused ? "Karuselni yoqish" : "Karuselni to‘xtatish",
+  );
+  b.innerHTML = paused
+    ? icon("right")
+    : '<svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke="currentColor" stroke-width="3"/></svg>';
+}
+$("#play").onclick = () => {
+  paused = !paused;
+  play();
+  show(slide);
+};
+play();
 function show(i) {
   slide = (i + 3) % 3;
   let [img, title, desc] = slides[slide];
@@ -146,7 +163,7 @@ function show(i) {
         ? () => (location.hash = "natijalar")
         : rules;
   $("#types").onclick =
-    slide === 1 ? calculator : () => (location.hash = "grantlar");
+    slide === 1 ? () => calculator() : () => (location.hash = "grantlar");
   $("#dots").innerHTML = slides
     .map(
       (s, j) =>
@@ -155,15 +172,11 @@ function show(i) {
     .join("");
   all("#dots button").forEach((b, j) => (b.onclick = () => show(j)));
   clearTimeout(timer);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    timer = setTimeout(() => {
-      if (
-        !dialog.open &&
-        !$("#hero").matches(":hover,:focus-within") &&
-        !document.hidden
-      )
+  if (!paused)
+    timer = setTimeout(function tick() {
+      if (!dialog.open && !$("#hero").matches(":hover") && !document.hidden)
         show(slide + 1);
-      else clearTimeout(timer);
+      else timer = setTimeout(tick, 1000);
     }, 9500);
 }
 $("#prev").onclick = () => show(slide - 1);
@@ -295,19 +308,15 @@ $("#calendar").onclick = () =>
     ]),
   );
 let docs = [
-  [
-    "Smeta namunasi",
-    "Xarajat;Toifa;Vazifa;Birlik;Miqdor;Birlik narxi;Narx dalili;Zarurat;Manba;Jami\nUskuna;Jihoz;Sinov;dona;3;2000000;Tijorat taklifi;Prototip;Grant;6000000",
-  ],
-  ["Ish rejasi", "Vazifa;Boshlanish;Tugash;Mas’ul;Natija;Mezon;Xarajat"],
-  ["Loyiha pasporti", Object.values(fields).join(":\n\n") + ":\n"],
+  ["Loyiha smetasi", "smeta.xlsx", 7037],
+  ["Ish rejasi", "reja.xlsx", 6290],
+  ["Loyiha pasporti", "pasport.docx", 38129],
 ];
 $(".docs").innerHTML =
   docs
-    .map(([n, s], i) => {
-      let ext = i === 2 ? "txt" : "csv",
-        blob = new Blob(["\ufeff", s]);
-      return `<button data-doc="${i}">${icon("book")}<span>${n}<small>v1.0 · ${ext.toUpperCase()} · ${blob.size} bayt</small></span>${icon("download")}</button>`;
+    .map(([n, file, size], i) => {
+      let ext = file.split(".")[1];
+      return `<button data-doc="${i}">${icon("book")}<span>${n}<small>v1.0 · ${ext.toUpperCase()} · ${size} bayt</small></span>${icon("download")}</button>`;
     })
     .join("") +
   ["Tanlov nizomi", "Partiya dasturi", "Shartnoma namunasi"]
@@ -318,11 +327,12 @@ $(".docs").innerHTML =
     .join("");
 all("[data-doc]").forEach(
   (b, i) =>
-    (b.onclick = () =>
-      save(
-        docs[i][0] + (i === 2 ? ".txt" : ".csv"),
-        new Blob(["\ufeff", docs[i][1]]),
-      )),
+    (b.onclick = () => {
+      let a = document.createElement("a");
+      a.href = docs[i][1];
+      a.download = docs[i][1];
+      a.click();
+    }),
 );
 $("#faq").innerHTML = [
   [
@@ -444,8 +454,51 @@ function cabinet() {
 ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam</h3>${account.invites.map((t, i) => `<div class="panel">${esc(t.title)} · ${esc(t.leader)} · ${esc(t.role)}<p>${esc(t.state)}</p>${t.state === "Kutilmoqda" ? btn("accept" + i, "Tasdiqlash") + btn("reject" + i, "Rad etish", "link") : ""}</div>`).join("") || "Takliflar yo‘q"}<h3>Xabarlar</h3>${account.messages.map((m) => `<p>${esc(m)}</p>`).join("") || "Yangi xabar yo‘q"}<div class="actions">${account.staff ? btn("staff", "Xodimlar paneli") : ""}${btn("out", "Chiqish", "link")}</div>`,
   );
   $("#edit").onclick = () => wizard();
+  if (account.award?.contract) {
+    body.insertAdjacentHTML(
+      "beforeend",
+      "<h3>Shartnoma</h3><p>" +
+        esc(account.award.contract) +
+        "</p><h3>To‘lovlar</h3>" +
+        account.payments
+          .map(
+            (p) =>
+              "<p>" +
+              p.part +
+              "-qism · " +
+              money(p.amount) +
+              " so‘m · " +
+              (p.paid ? "Tasdiqlandi" : "Kutilmoqda") +
+              "</p>",
+          )
+          .join("") +
+        btn("report", "Hisobot topshirish"),
+    );
+    $("#report").onclick = () => {
+      modal(
+        "Hisobot",
+        "<form>" +
+          select("kind", "Hisobot turi", ["Oylik", "Oraliq", "Yakuniy"]) +
+          '<label>Natija va xarajatlar<textarea name="message" required></textarea></label>' +
+          submit("Yuborish") +
+          "</form>",
+      );
+      bind(async (d) =>
+        modal("Hisobot raqami", esc((await api("report", d)).code)),
+      );
+    };
+  }
   if (a) {
-    $("#receipt").onclick = () => window.print();
+    $("#receipt").onclick = () => {
+      modal(
+        "Ariza kvitansiyasi",
+        document.querySelector("#body .panel").innerHTML +
+          btn("print", "Chop etish / PDF"),
+      );
+      $("#receipt").remove();
+      $("#appeal")?.remove();
+      $("#print").onclick = () => window.print();
+    };
     if (["Rad etildi", "Hududiy natija", "Yakuniy natija"].includes(a.status)) {
       $("#receipt").insertAdjacentHTML(
         "afterend",
@@ -744,7 +797,7 @@ async function staff() {
     let { rows, tickets = [] } = await api("queue", { factor });
     modal(
       "Xodimlar paneli",
-      `<p>Arizalar · ${rows.length}</p><input id="search" placeholder="Ariza kodi" aria-label="Ariza kodi">${rows.map((a, i) => `<div class="panel" data-code="${esc(a.code)}"><b>${esc(a.code)}</b><p>${esc(a.title || a.anonymous)}</p><p>${esc(a.status || a.stage)} · ${esc(a.regional)} ${esc(a.final)}</p>${["office", "expert"].includes(account.staff) ? btn("view" + i, "Ochish") : ""}</div>`).join("")}${tickets.map((a, i) => `<div class="panel">${esc(a.body)} ${btn("ticket" + i, "Javob yozish", "link")}</div>`).join("")}`,
+      `<p>Arizalar · ${rows.length}</p><input id="search" placeholder="Ariza kodi" aria-label="Ariza kodi">${rows.map((a, i) => `<div class="panel" data-code="${esc(a.code)}"><b>${esc(a.code)}</b><p>${esc(a.title || a.anonymous)}</p><p>${esc(a.status || a.stage)} · ${esc(a.regional)} ${esc(a.final)}</p>${account.staff !== "auditor" ? btn("view" + i, "Ochish") : ""}</div>`).join("")}${tickets.map((a, i) => `<div class="panel">${esc(a.body)} ${btn("ticket" + i, "Javob yozish", "link")}</div>`).join("")}`,
     );
     $("#search").oninput = (e) =>
       all("[data-code]").forEach(
@@ -774,6 +827,9 @@ async function staff() {
       if (!el) return;
       el.onclick = async () => {
         try {
+          if (!["office", "expert"].includes(account.staff)) {
+            return manage(rows[i], factor);
+          }
           if (stage) {
             let criteria =
               stage === "R"
@@ -822,5 +878,59 @@ async function staff() {
         }
       };
     });
+  });
+}
+function manage(row, factor) {
+  const { code, id, payments = [] } = row;
+  let choices = {
+    chair: {
+      award: "Bayonnoma asosida grantni tasdiqlash",
+      contract: "Imzolangan shartnomani qayd etish",
+      publish: "Ochiq natijani e’lon qilish",
+    },
+    finance: { payment: "To‘lov qaydi", approve: "To‘lovni tasdiqlash" },
+    coordinator: { review: "Hisobotni tasdiqlash" },
+    appeals: { opinion: "Xulosa berish" },
+  }[account.staff];
+  let keys = Object.keys(choices);
+  modal(
+    code,
+    `<p>${esc(row.title)}</p>${row.amount ? money(row.amount) + " so‘m" : ""}${payments.map((p) => `<div class="panel">${esc(p.bank)} · ${p.part}-qism · ${money(p.amount)} so‘m · ${esc(p.proof)} · ${p.paid ? "Tasdiqlandi" : "Kutilmoqda"}</div>`).join("")}<form>${select("operation", "Amal", Object.values(choices))}<div id="params"></div><label><input type="checkbox" required>Hujjatlar, roziliklar va xarajatlar tekshirildi</label>${submit("Tasdiqlash")}</form>`,
+  );
+  let choice = $("[name=operation]");
+  (choice.onchange = () => {
+    let k = keys[choice.selectedIndex];
+    $("#params").innerHTML =
+      ({
+        award:
+          input("total", "Hay’at soni", "", "number") +
+          input("participants", "Qatnashganlar", "", "number"),
+        publish: input("title", "Ochiq nom", row.title),
+        payment:
+          input("bank", "Bank operatsiyasi raqami") +
+          select("part", "Qism", [1, 2]) +
+          input("amount", "Summa", "", "number"),
+        approve: input("bank", "Bank operatsiyasi raqami"),
+      }[k] || "") +
+      (["publish", "approve"].includes(k)
+        ? ""
+        : input(
+            "reason",
+            k === "contract"
+              ? "Shartnoma raqami va sanasi"
+              : "Asos va hujjat raqami",
+          ));
+  })();
+  bind(async (d) => {
+    for (let n of ["participants", "total", "amount", "part"])
+      if (d[n]) d[n] = Number(d[n]);
+    await api(keys[choice.selectedIndex], {
+      ...d,
+      factor,
+      code,
+      id,
+      checked: true,
+    });
+    modal("Saqlandi", esc(code));
   });
 }

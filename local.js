@@ -19,7 +19,7 @@ http
     }
     let file = req.url === "/" ? "index.html" : req.url.slice(1);
     if (
-      !/^[a-z0-9-]+\.(html|js|css|webp|svg)$/.test(file) ||
+      !/^[a-z0-9-]+\.(html|js|css|webp|svg|xlsx|docx)$/.test(file) ||
       !fs.existsSync("public/" + file)
     ) {
       res.writeHead(404);
@@ -34,6 +34,8 @@ http
         svg: "image/svg+xml",
         css: "text/css",
         webp: "image/webp",
+        xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       }[file.split(".")[1]],
     );
     fs.createReadStream("public/" + file).pipe(res);
