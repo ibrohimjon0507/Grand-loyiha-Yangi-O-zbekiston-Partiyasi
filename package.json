@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "node --test",
-    "start": "node server.js"
+    "dev": "node local.js"
   },
   "keywords": [],
   "author": "",
