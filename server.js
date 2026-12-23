@@ -1,0 +1,41 @@
+import http from "node:http";
+import fs from "node:fs";
+import handler from "./api/grant.js";
+http
+  .createServer(async (req, res) => {
+    if (req.url === "/api/grant") {
+      let raw = "";
+      for await (let chunk of req) raw += chunk;
+      req.body = JSON.parse(raw || "{}");
+      res.status = (n) => {
+        res.statusCode = n;
+        return res;
+      };
+      res.json = (v) => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify(v));
+      };
+      return handler(req, res);
+    }
+    let file = req.url === "/" ? "index.html" : req.url.slice(1);
+    if (
+      !/^[a-z0-9-]+\.(html|js|css|webp|svg)$/.test(file) ||
+      !fs.existsSync("public/" + file)
+    ) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.setHeader(
+      "Content-Type",
+      {
+        html: "text/html",
+        js: "text/javascript",
+        svg: "image/svg+xml",
+        css: "text/css",
+        webp: "image/webp",
+      }[file.split(".")[1]],
+    );
+    fs.createReadStream("public/" + file).pipe(res);
+  })
+  .listen(3030, "127.0.0.1");

@@ -1,0 +1,15 @@
+{
+  "name": "ozimizning-ozbekiston",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "postgres": "https://registry.npmjs.org/postgres/-/postgres-3.4.11.tgz"
+  }
+}

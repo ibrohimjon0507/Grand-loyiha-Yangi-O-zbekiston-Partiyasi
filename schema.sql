@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS otp(phone text primary key, digest text, sent bigint, attempts integer, locked bigint, history jsonb);
+CREATE TABLE IF NOT EXISTS sessions(token text primary key, phone text, expires bigint);
+CREATE TABLE IF NOT EXISTS drafts(year int, phone text, data jsonb, primary key(year,phone));
+CREATE TABLE IF NOT EXISTS members(year int, phone text, leader text, primary key(year,phone));
+CREATE TABLE IF NOT EXISTS invites(id text primary key,year int,phone text,leader text,title text,role text,state text,expires bigint,unique(year,phone,leader));
+CREATE TABLE IF NOT EXISTS applications(year int,phone text,code text unique,revision int,status text,amount bigint,data jsonb,received bigint,regional numeric,final numeric,anonymous text,primary key(year,phone));
+CREATE TABLE IF NOT EXISTS versions(code text,revision int,data jsonb,received bigint,primary key(code,revision));
+CREATE TABLE IF NOT EXISTS messages(year int,phone text,body text,at_time bigint);
+CREATE TABLE IF NOT EXISTS tickets(id text primary key,year int,phone text,body text,answer text);
+CREATE TABLE IF NOT EXISTS assignments(code text,expert text,stage text,points numeric,levels jsonb,reason text,primary key(code,expert,stage));
+CREATE TABLE IF NOT EXISTS audit(actor text,action text,ref text,at_time timestamptz default now());
+CREATE TABLE IF NOT EXISTS publications(year int,code text primary key,title text,region text,grant_type text,score numeric,amount bigint);
+CREATE TABLE IF NOT EXISTS certificates(code text primary key,valid boolean);
+CREATE TABLE IF NOT EXISTS appeals(id text primary key,code text,body text,decision text,created bigint);

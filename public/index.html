@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O‘zimizning O‘zbekiston — Respublika grantlar tanlovi</title>
+    <meta
+      name="description"
+      content="18–30 yoshdagi yoshlar uchun grant turlari, ishtirok shartlari, loyiha smetasi va tanlov bosqichlari."
+    />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preload" as="image" href="/yoshlar.webp" />
+  </head>
+  <body>
+    <div id="loading"></div>
+    <header>
+      <div class="wrap bar">
+        <a href="#" class="brand"
+          ><img src="/logo.svg" alt="" />Yangi O‘zbekiston<br />partiyasi</a
+        >
+        <nav>
+          <a href="#tanlov">Tanlov haqida</a><a href="#grantlar">Grantlar</a
+          ><a href="#bosqichlar">Bosqichlar</a><a href="#hujjatlar">Hujjatlar</a
+          ><a href="#natijalar">Natijalar</a><a href="#yordam">Yordam</a>
+        </nav>
+        <div class="tools">
+          <button
+            id="eye"
+            aria-label="Kontrastni o‘zgartirish"
+            data-i="eye"
+          ></button
+          ><button class="primary" id="login">
+            <i data-i="user"></i>Kirish</button
+          ><button
+            id="menu"
+            aria-label="Menyu"
+            aria-expanded="false"
+            data-i="menu"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="hero" aria-label="Tanlov karuseli" tabindex="0">
+        <img class="cover" src="yoshlar.webp" fetchpriority="high" alt="" />
+        <div id="copy"></div>
+        <div class="controls">
+          <div id="dots"></div>
+          <button id="prev" aria-label="Oldingi slayd" data-i="left"></button
+          ><button id="next" aria-label="Keyingi slayd" data-i="right"></button>
+        </div>
+      </section>
+      <div class="stats"></div>
+      <section id="grantlar">
+        <div class="row">
+          <h2>Grant turlari</h2>
+          <button id="calc" class="link">
+            <i data-i="calc"></i>Grant kalkulyatori
+          </button>
+        </div>
+        <div class="cards"></div>
+      </section>
+      <section id="bosqichlar">
+        <div class="row">
+          <h2>Tanlov bosqichlari</h2>
+          <button class="link" id="calendar">
+            <i data-i="download"></i>Taqvimni yuklash
+          </button>
+        </div>
+        <div id="steps"></div>
+        <p id="dates">
+          2027–2028-yillar uchun dastlabki reja. Aniq sanalar tasdiqlangach
+          e’lon qilinadi.
+        </p>
+      </section>
+      <section id="hujjatlar">
+        <h2>Hujjatlar</h2>
+        <div class="docs"></div>
+      </section>
+      <section id="natijalar">
+        <h2>Natijalar va loyihalar</h2>
+        <div class="row" id="filters"></div>
+        <div id="list"></div>
+        <button class="link" id="verify">
+          <i data-i="check"></i>Diplom yoki sertifikatni tekshirish
+        </button>
+      </section>
+      <section id="yordam">
+        <div>
+          <h2>Ko‘p so‘raladigan savollar</h2>
+          <button id="help" class="primary">
+            Savol yuborish <i data-i="arrow"></i>
+          </button>
+          <p id="contact"></p>
+        </div>
+        <div id="faq"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <b>© Yangi O‘zbekiston partiyasi</b
+        ><button id="privacy">Maxfiylik</button><a href="#">Yuqoriga ↑</a>
+      </div>
+    </footer>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Yopish" data-i="close"></button>
+      </div>
+      <div id="body"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
