@@ -224,7 +224,8 @@ function motion() {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     line.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    top.classList.toggle("on", scrollY > 900);
+    // Hidden at the very bottom, where it would cover the footer line.
+    top.classList.toggle("on", scrollY > 900 && scrollY < max - 160);
     const r = steps.getBoundingClientRect();
     const p = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.25);
     steps.style.setProperty("--walk", Math.max(0, Math.min(1, p)));
