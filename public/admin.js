@@ -556,14 +556,37 @@ const screens = {
     const { config: c } = await api("overview");
     return {
       html: `<form class="box" id="conf"><h3>Qabul</h3><div class="grid2">${input("year", "Tanlov yili", c.year, "number", 'required min="2026" max="2100"')}<span></span>${input("open", "Birinçi kun", c.open, "date", "")}${input("close", "Oxirgi kun (şu kun ham kiradi)", c.close, "date", "")}<p class="wide">Qabul kamida 20 kun. Sanalar böş bölsa, qabul yopiq turadi. Vaqt Toşkent böyiça.</p>
-      <label class="wide">Aloqa va iş vaqti<input name="contact" maxlength="500" value="${esc(c.contact)}"></label><label class="wide">Maxfiylik xabarnomasi<textarea name="privacy" maxlength="5000">${esc(c.privacy)}</textarea></label></div>
+      ${input("phone", "Aloqa telefoni", c.phone, "tel", "")}<span></span><label class="wide">Aloqa va iş vaqti<input name="contact" maxlength="500" value="${esc(c.contact)}"></label><label class="wide">Maxfiylik xabarnomasi<textarea name="privacy" maxlength="5000">${esc(c.privacy)}</textarea></label></div>
+      <h3>Ijtimoiy tarmoqlar</h3><p>Havola kiritilmagan tarmoq saytda “Tez orada” deb turadi.</p><div class="grid2">${[
+        ["telegram", "Telegram"],
+        ["instagram", "Instagram"],
+        ["facebook", "Facebook"],
+        ["youtube", "YouTube"],
+      ]
+        .map(([k, l]) => input(k, l + " (https://)", c.socials?.[k], "url", ""))
+        .join("")}</div>
       <h3>Hujjatlar</h3><div class="grid2">${input("nizom", "Tanlov nizomi (https://)", c.docs?.nizom, "url", "")}${input("dastur", "Partiya dasturi (https://)", c.docs?.dastur, "url", "")}${input("shartnoma", "Şartnoma namunasi (https://)", c.docs?.shartnoma, "url", "")}</div>${save("Saqlaş")}<p class="message" role="alert"></p></form>`,
       ready: () =>
         bind(
           $("#conf"),
-          async ({ nizom, dastur, shartnoma, year, ...d }) => {
+          async ({
+            nizom,
+            dastur,
+            shartnoma,
+            telegram,
+            instagram,
+            facebook,
+            youtube,
+            year,
+            ...d
+          }) => {
             await api("config", {
-              config: { ...d, year: +year, docs: { nizom, dastur, shartnoma } },
+              config: {
+                ...d,
+                year: +year,
+                docs: { nizom, dastur, shartnoma },
+                socials: { telegram, instagram, facebook, youtube },
+              },
             });
             config = await api("state");
             toast("Sozlamalar saqlandi va saytda körinadi");

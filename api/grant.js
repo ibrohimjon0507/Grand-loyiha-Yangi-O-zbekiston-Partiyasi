@@ -32,6 +32,8 @@ const defaults = {
   open: "",
   close: "",
   contact: "",
+  phone: "+998 90 001 20 07",
+  socials: {},
   privacy:
     "Telefon raqamingiz, ismingiz va loyiha maʼlumotlari arizani körib çiqiş uçun umumiy serverda saqlanadi. Ularni faqat vakolatli tanlov xodimlari köradi.",
   docs: {},
@@ -117,12 +119,16 @@ export default async function handler(req, res) {
           open,
           closed: scheduled && now >= end,
           contact: config.contact,
+          phone: config.phone,
+          socials: config.socials,
           privacy: config.privacy,
           docs: config.docs,
           results: [],
         };
         if (scheduled) {
           state.end = config.close;
+          state.startsAt = start;
+          state.endsAt = end;
           const [, m1, d1] = config.open.split("-"),
             [, m2, d2] = config.close.split("-");
           state.period = `${+d1}${m1 === m2 ? "" : "-" + months[m1 - 1]}–${+d2}-${months[m2 - 1]} ${year}`;
@@ -458,7 +464,25 @@ export default async function handler(req, res) {
               );
               if (v) docs[k] = v;
             }
+            const socials = {};
+            for (const k of ["telegram", "instagram", "facebook", "youtube"]) {
+              const v = String((c.socials || config.socials)[k] || "").trim();
+              requireThat(
+                !v || /^https:\/\/[^\s"<>]+$/.test(v),
+                "Ijtimoiy tarmoq havolasi https:// bilan boşlansin",
+                400,
+              );
+              if (v) socials[k] = v;
+            }
+            const phone = String(c.phone ?? config.phone).trim();
+            requireThat(
+              !phone || /^\+?[\d ()-]{7,25}$/.test(phone),
+              "Aloqa telefonini tekşiring",
+              400,
+            );
             const next = {
+              phone,
+              socials,
               year: c.year,
               open: dates ? c.open : "",
               close: dates ? c.close : "",

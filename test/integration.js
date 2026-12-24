@@ -249,6 +249,14 @@ test("accounts, submission, review, award and payments in one shared store", asy
   await call(7, "payment", part2);
   assert.equal((await call(0, "state")).account.payments.length, 2);
   assert.equal((await call(70, "state")).results.length, 1);
+  const conf = config(-22, -1);
+  conf.config.socials = { telegram: "javascript:alert(1)" };
+  await call(A, "config", conf, 400);
+  conf.config.socials = { telegram: "https://t.me/example" };
+  await call(A, "config", conf);
+  const open = await call(70, "state");
+  assert.deepEqual(open.socials, { telegram: "https://t.me/example" });
+  assert.equal(open.phone, "+998 90 001 20 07");
   const cert = await call(A, "certAdd", { holder: "Test", kind: "Diplom" });
   assert.equal((await call(70, "verify", { code: cert.code })).valid, true);
   await call(A, "certToggle", { code: cert.code });

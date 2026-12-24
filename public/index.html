@@ -10,15 +10,19 @@
     />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/home.css" />
     <link rel="preload" as="image" href="/yoshlar.webp" />
   </head>
   <body>
     <div id="intro" role="status">
-      <div class="symbol"><img src="/logo.png" width="72" height="72" alt="" /></div>
+      <div class="symbol">
+        <img src="/logo.png" width="72" height="72" alt="" />
+      </div>
       <strong>Özimizning Özbekiston</strong>
       <span>Grantlar platformasi yuklanmoqda…</span>
     </div>
     <div id="loading" hidden></div>
+    <div id="progress" aria-hidden="true"></div>
     <header>
       <div class="wrap bar">
         <a href="#" class="brand"
@@ -27,7 +31,8 @@
         <nav>
           <a href="#tanlov">Tanlov haqida</a><a href="#grantlar">Grantlar</a
           ><a href="#bosqichlar">Bosqiçlar</a><a href="#hujjatlar">Hujjatlar</a
-          ><a href="#natijalar">Natijalar</a><a href="#yordam">Yordam</a>
+          ><a href="#natijalar">Natijalar</a><a href="#yordam">Yordam</a
+          ><a href="#aloqa">Aloqa</a>
         </nav>
         <div class="tools">
           <button
@@ -35,8 +40,7 @@
             aria-label="Kontrastni özgartiriş"
             data-i="eye"
           ></button
-          ><button class="primary" id="login">
-            <i data-i="user"></i>Kiriş</button
+          ><button class="primary" id="login"><i data-i="user"></i>Kiriş</button
           ><button
             id="menu"
             aria-label="Menyu"
@@ -49,15 +53,21 @@
     <main class="wrap">
       <section id="hero" aria-label="Tanlov karuseli" tabindex="0">
         <img class="cover" src="yoshlar.webp" fetchpriority="high" alt="" />
-        <div class="silk"></div><div id="copy"></div>
+        <div class="silk"></div>
+        <div id="copy"></div>
         <div class="controls">
-          <div id="dots"></div><span id="count"></span>
+          <div id="dots"></div>
+          <span id="count"></span>
           <button id="play" aria-label="Karuselni töxtatiş"></button>
           <button id="prev" aria-label="Oldingi slayd" data-i="left"></button
           ><button id="next" aria-label="Keyingi slayd" data-i="right"></button>
         </div>
       </section>
       <div class="stats"></div>
+      <div id="countdown" hidden>
+        <h2 id="left-title"></h2>
+        <div id="left" role="timer"></div>
+      </div>
       <section id="grantlar">
         <div class="row">
           <h2>Grant turlari</h2>
@@ -66,6 +76,77 @@
           </button>
         </div>
         <div class="cards"></div>
+      </section>
+      <section class="budget" id="mablag">
+        <div>
+          <h2>Sizga qança mablağ kerak?</h2>
+          <p class="lead">
+            Surgiçni suring, mos grant turi va tölov tartibi körinadi.
+          </p>
+          <output id="need-sum" for="need"></output>
+          <input
+            type="range"
+            id="need"
+            min="1"
+            max="50"
+            value="20"
+            aria-label="Kerakli mablağ, million söm"
+          />
+          <div class="ends"><span>1 mln</span><span>50 mln</span></div>
+        </div>
+        <div class="split" aria-live="polite">
+          <p>Sizga mos tur</p>
+          <h3 id="need-grant"></h3>
+          <div class="parts">
+            <div>1-qism, 60%<b id="need-first"></b></div>
+            <div>2-qism, 40%<b id="need-second"></b></div>
+          </div>
+          <p>Ikkinçi qism oraliq hisobot tasdiqlangaç beriladi.</p>
+          <button class="link" id="need-more">
+            Şu grant haqida <i data-i="arrow"></i>
+          </button>
+        </div>
+      </section>
+      <section id="moslik">
+        <div>
+          <h2>Qatnaşa olasizmi?</h2>
+          <p class="lead">
+            Törtta savolga javob bering. Javoblar heç qayerga yuborilmaydi.
+          </p>
+          <div id="check-result" aria-live="polite"></div>
+        </div>
+        <form id="check-form">
+          <label
+            >Tuğilgan sana<input
+              type="date"
+              name="dob"
+              required
+              min="1940-01-01"
+              max="2026-12-31"
+          /></label>
+          <label
+            >Özbekiston fuqarosimisiz?<select name="citizen">
+              <option value="ha">Ha</option>
+              <option value="yoq">Yöq</option>
+            </select></label
+          >
+          <label
+            >Neça kişi qatnaşasiz?<select name="size">
+              <option value="1">Yakka özim</option>
+              <option value="2">2 kişi</option>
+              <option value="3">3 kişi</option>
+              <option value="4">4 kişi</option>
+              <option value="5">5 kişi</option>
+            </select></label
+          >
+          <label
+            >Boşqa loyihada bormisiz?<select name="other">
+              <option value="yoq">Yöq</option>
+              <option value="ha">Ha</option>
+            </select></label
+          >
+          <button class="primary">Tekşiriş</button>
+        </form>
       </section>
       <section id="bosqichlar">
         <div class="row">
@@ -76,9 +157,33 @@
         </div>
         <div id="steps"></div>
         <p id="dates">
-          2027–2028-yillar uçun dastlabki reja. Aniq sanalar tasdiqlangaç
-          eʼlon qilinadi.
+          2027–2028-yillar uçun dastlabki reja. Aniq sanalar tasdiqlangaç eʼlon
+          qilinadi.
         </p>
+      </section>
+      <section id="baholash">
+        <div class="row">
+          <div>
+            <h2>Loyihalar qanday baholanadi?</h2>
+            <p class="lead">
+              Jami 100 ball. Mezonlarni oldindan bilsangiz, arizani şunga qarab
+              tayyorlaysiz.
+            </p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Baholaş bosqiçi">
+            <button role="tab" data-stage="0">Hududiy · 40</button>
+            <button role="tab" data-stage="1">Yakuniy · 60</button>
+          </div>
+        </div>
+        <div id="bars" role="tabpanel" aria-live="polite"></div>
+      </section>
+      <section id="tayyorgarlik">
+        <div>
+          <h2>Arizaga tayyormisiz?</h2>
+          <div id="ready"><b></b></div>
+          <p id="ready-text" role="status"></p>
+        </div>
+        <ul id="todo"></ul>
       </section>
       <section id="hujjatlar">
         <h2>Hujjatlar</h2>
@@ -98,17 +203,80 @@
           <button id="help" class="primary">
             Savol yuboriş <i data-i="arrow"></i>
           </button>
-          <p id="contact"></p>
         </div>
         <div id="faq"></div>
       </section>
+      <section id="aloqa">
+        <div>
+          <h2>Biz bilan boğlaning</h2>
+          <a class="call" data-phone hidden><b></b></a>
+          <p id="contact"></p>
+        </div>
+        <div>
+          <h2>Ijtimoiy tarmoqlar</h2>
+          <div class="socials" data-social></div>
+          <div class="share">
+            <span>Döstlaringizga yuboring</span>
+            <a
+              class="link"
+              id="share-tg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Telegramda ulaşiş</a
+            >
+            <button class="link" id="share-copy">Havolani nusxalaş</button>
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <div class="wrap row">
-        <b>© Yangi Özbekiston partiyasi</b
-        ><button id="privacy">Maxfiylik</button><a href="/admin">Xodimlar kirişi</a><a href="#">Yuqoriga ↑</a>
+      <div class="wrap foot">
+        <div>
+          <a href="#" class="brand"
+            ><img src="/logo.png" alt="" />Yangi Özbekiston<br />partiyasi</a
+          >
+          <p>
+            “Özimizning Özbekiston” — 18–30 yoşdagi yoşlarning amaliy loyihalari
+            uçun respublika grantlar tanlovi.
+          </p>
+        </div>
+        <div>
+          <h3>Tanlov</h3>
+          <ul>
+            <li><a href="#grantlar">Grant turlari</a></li>
+            <li><a href="#moslik">Qatnaşiş şartlari</a></li>
+            <li><a href="#bosqichlar">Bosqiçlar</a></li>
+            <li><a href="#baholash">Baholaş mezonlari</a></li>
+            <li><a href="#natijalar">Natijalar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Yordam</h3>
+          <ul>
+            <li><a href="#tayyorgarlik">Arizaga tayyorgarlik</a></li>
+            <li><a href="#hujjatlar">Hujjatlar</a></li>
+            <li><a href="#yordam">Savol va javoblar</a></li>
+            <li><button id="privacy">Maxfiylik</button></li>
+            <li><a href="/admin">Xodimlar kirişi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Aloqa</h3>
+          <a class="call" data-phone hidden><b></b></a>
+          <div class="socials" data-social></div>
+        </div>
+      </div>
+      <div class="wrap legal">
+        <span>© <span id="now">2026</span> Yangi Özbekiston partiyasi</span>
+        <span
+          >Sayt yaratuvçisi:
+          <a href="https://ibrohimjonrafiqov.uz" target="_blank" rel="noopener"
+            >Ibrohimjon Rafiqov</a
+          ></span
+        >
       </div>
     </footer>
+    <button id="top" aria-label="Yuqoriga">↑</button>
     <dialog>
       <div class="row">
         <h2 id="title"></h2>

@@ -1,3 +1,4 @@
+import { setupHome, refreshHome } from "./home.js";
 import { grants, regions, money, estimate, validate, fields } from "./rules.js";
 const $ = (q) => document.querySelector(q),
   all = (q) => [...document.querySelectorAll(q)];
@@ -263,9 +264,7 @@ $(".cards").innerHTML = grants
       `<article class="card" style="--tint:${["#def8ed", "#e1efff", "#efe6ff"][i]};--accent:${["#007553", "#115bd7", "#7037c9"][i]}"><img alt="" src="icon${i}.webp"><h3>${g}</h3><strong>${[10, 25, 50][i]} mln <small>sömgaça</small></strong><p>${descriptions[i]}</p><button>Batafsil ${icon("arrow")}</button></article>`,
   )
   .join("");
-all(".card").forEach(
-  (el, i) =>
-    (el.onclick = () => {
+function openGrant(i) {
       modal(
         grants[i],
         `<h3>${[10, 25, 50][i]} mln sömgaça</h3><p>${descriptions[i]}</p><p>Masalan, ${["prototip uçun uskuna va sinov materiallari", "tumandagi ustaxona uçun jihozlar va öquv materiallari", "bir neçta hududdagi sinov maydonlari uçun jihozlar va xizmatlar"][i]}. Har bir xarajat uçun narx dalili kerak. ${i === 2 ? "Kengaytiriş rejasi majburiy." : ""}</p><div class="actions">${btn("start", config.open ? "Ariza topşiriş" : "Qoralama yaratiş")}${btn("compute", "Hisoblaş", "link")}</div>`,
@@ -275,8 +274,8 @@ all(".card").forEach(
         config.open && !account ? login() : wizard(0);
       };
       $("#compute").onclick = () => calculator(i);
-    }),
-);
+}
+all(".card").forEach((el, i) => (el.onclick = () => openGrant(i)));
 function calculator(i = 0) {
   modal(
     "Grant kalkulyatori",
@@ -393,6 +392,22 @@ $("#faq").innerHTML = [
   [
     "Bahoga eʼtiroz bildiriş mumkinmi?",
     "Xabarni olgaç uç iş kuni içida şaxsiy kabinet orqali asoslangan apellyatsiya yuboriladi.",
+  ],
+  [
+    "Yoşim qaysi kunga qarab hisoblanadi?",
+    "Qabulning oxirgi kuniga qarab. Şu kuni 18–30 yoşda bölişingiz kerak.",
+  ],
+  [
+    "Bir neçta loyiha bilan qatnaşsam böladimi?",
+    "Yöq. Har bir kişi faqat bitta loyihada, rahbar yoki aʼzo sifatida qatnaşadi.",
+  ],
+  [
+    "Ariza yuborilgandan keyin xato topilsa-çi?",
+    "Kotibiyat hujjatlarni 5 iş kunida tekşiradi. Tuzatiş uçun 2 iş kuni beriladi.",
+  ],
+  [
+    "Hisobot topşiriş kerakmi?",
+    "Ha. Oraliq hisobot 15-fevralgaça, yakuniy hisobot 31-maygaça topşiriladi.",
   ],
 ]
   .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
@@ -869,6 +884,7 @@ async function init() {
     $("#login").innerHTML =
       icon("user") + (account ? (account.staff ? "Panel" : "Kabinet") : "Kiriş");
     documents();
+    refreshHome(config);
   } catch {
     $("#contact").textContent = "Server bilan boğlanib bölmadi.";
   }
@@ -879,6 +895,10 @@ async function init() {
 stats();
 show(0);
 results();
+setupHome({
+  openGrant,
+  start: () => (config.open && !account ? login() : wizard(0)),
+});
 init();
 
 // Reveal content immediately after the initial photo and a brief brand animation.
@@ -898,7 +918,7 @@ Promise.race([
         observer.unobserve(entry.target);
       }
     });
-    all(".stat,.card,#steps article,.docs > *,#faq details").forEach((el,i)=>{
+    all(".stat,.card,#steps article,.docs > *,#faq details,.budget,#check-form,#todo li,#aloqa,.foot > *").forEach((el,i)=>{
       el.style.setProperty("--lag",(i%3)*65+"ms");
       observer.observe(el);
     });
