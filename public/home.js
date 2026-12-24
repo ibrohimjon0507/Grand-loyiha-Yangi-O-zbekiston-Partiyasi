@@ -9,7 +9,7 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let config = {};
+let config = { phone: "+998 90 001 20 07" };
 
 // ---- how much money
 function budget(openGrant) {
@@ -273,7 +273,7 @@ export function setupHome({ openGrant, start }) {
   motion();
 }
 export function refreshHome(next) {
-  config = next;
+  config = { ...config, ...next };
   countdown();
   contacts();
 }
