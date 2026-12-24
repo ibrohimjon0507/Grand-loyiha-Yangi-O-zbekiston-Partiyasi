@@ -1,6 +1,7 @@
 import http from "node:http";
 import fs from "node:fs";
-import handler from "./api/grant.js";
+process.env.LOCAL_STORE ??= ".local-store.sqlite.json";
+const { default: handler } = await import("./api/grant.js");
 http
   .createServer(async (req, res) => {
     if (req.url === "/api/grant") {
@@ -17,7 +18,13 @@ http
       };
       return handler(req, res);
     }
-    let file = req.url === "/" ? "index.html" : req.url.slice(1);
+    const path = req.url.split("?")[0];
+    let file =
+      path === "/"
+        ? "index.html"
+        : path === "/admin"
+          ? "admin.html"
+          : path.slice(1);
     if (
       !/^[a-z0-9-]+\.(html|js|css|webp|svg|xlsx|docx)$/.test(file) ||
       !fs.existsSync("public/" + file)

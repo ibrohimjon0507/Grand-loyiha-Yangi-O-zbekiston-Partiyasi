@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --test-force-exit test/*.js",
     "dev": "node local.js"
   },
   "keywords": [],
   "author": "",
   "type": "module",
   "dependencies": {
-    "postgres": "https://registry.npmjs.org/postgres/-/postgres-3.4.11.tgz"
+    "@electric-sql/pglite": "^0.6.4",
+    "@vercel/blob": "^3.0.1",
+    "postgres": "^3.4.11"
   }
 }

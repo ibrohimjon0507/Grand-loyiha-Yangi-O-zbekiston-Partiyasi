@@ -17,6 +17,15 @@
           "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "framework": null,
@@ -24,6 +33,16 @@
     {
       "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/grant.js": {
+      "includeFiles": "node_modules/@electric-sql/pglite/dist/*.{js,wasm,data}",
+      "maxDuration": 30
+    }
+  }
 }

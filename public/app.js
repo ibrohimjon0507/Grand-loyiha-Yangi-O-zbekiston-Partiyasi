@@ -344,28 +344,39 @@ let docs = [
   ["Ish rejasi", "reja.xlsx", 6290],
   ["Loyiha pasporti", "pasport.docx", 38129],
 ];
-$(".docs").innerHTML =
-  docs
-    .map(([n, file, size], i) => {
-      let ext = file.split(".")[1];
-      return `<button data-doc="${i}">${icon("book")}<span>${n}<small>v1.0 · ${ext.toUpperCase()} · ${size} bayt</small></span>${icon("download")}</button>`;
-    })
-    .join("") +
-  ["Tanlov nizomi", "Partiya dasturi", "Shartnoma namunasi"]
-    .map(
-      (n) =>
-        `<div class="panel"><b>${n}</b><p>Tasdiqlangach e’lon qilinadi</p></div>`,
-    )
-    .join("");
-all("[data-doc]").forEach(
-  (b, i) =>
-    (b.onclick = () => {
-      let a = document.createElement("a");
-      a.href = docs[i][1];
-      a.download = docs[i][1];
-      a.click();
-    }),
-);
+function documents() {
+  $(".docs").innerHTML =
+    docs
+      .map(([n, file, size], i) => {
+        const ext = file.split(".")[1];
+        return `<button data-doc="${i}">${icon("book")}<span>${n}<small>v1.0 · ${ext.toUpperCase()} · ${Math.ceil(size / 1024)} KB</small></span>${icon("download")}</button>`;
+      })
+      .join("") +
+    [
+      ["Tanlov nizomi", "nizom"],
+      ["Partiya dasturi", "dastur"],
+      ["Shartnoma namunasi", "shartnoma"],
+    ]
+      .map(([n, key]) =>
+        config.docs?.[key]
+          ? `<button data-link="${esc(config.docs[key])}">${icon("book")}<span>${n}<small>Hujjatni ochish</small></span>${icon("arrow")}</button>`
+          : `<div class="panel"><b>${n}</b><p>Tasdiqlangach e’lon qilinadi</p></div>`,
+      )
+      .join("");
+  all("[data-doc]").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        const a = document.createElement("a");
+        a.href = docs[i][1];
+        a.download = docs[i][1];
+        a.click();
+      }),
+  );
+  all("[data-link]").forEach(
+    (b) => (b.onclick = () => window.open(b.dataset.link, "_blank", "noopener")),
+  );
+}
+documents();
 $("#faq").innerHTML = [
   [
     "Kimlar ishtirok etishi mumkin?",
@@ -416,14 +427,14 @@ $("#verify").onclick = () => {
   bind(async (d) => {
     let v = await api("verify", d);
     error.textContent = v.valid
-      ? "Hujjat amal qiladi."
+      ? `Hujjat amal qiladi · ${v.kind} · ${v.holder}`
       : "Bu kod bo‘yicha tasdiqlangan hujjat topilmadi.";
   });
 };
 (($("#privacy").onclick = () =>
   modal(
     "Maxfiylik",
-    `<p>${esc(config.privacy || "Qabul ochilmagan. Sinov qoralamasi shu brauzerda qoladi. Haqiqiy shaxsiy ma’lumot kiritmang. Umumiy qurilmada qoralamani o‘chiring.")}</p>${btn("clear", "Mahalliy qoralamani o‘chirish", "link")}`,
+    `<p>${esc(config.privacy || "Ro‘yxatdan o‘tmasdan yozilgan qoralama faqat shu brauzerda qoladi. Umumiy qurilmada uni o‘chiring.")}</p>${btn("clear", "Mahalliy qoralamani o‘chirish", "link")}`,
   )),
   $("#privacy").addEventListener(
     "click",
@@ -454,36 +465,72 @@ function login() {
   if (!config.enabled) {
     modal(
       "Shaxsiy kabinet",
-      `<p>SMS orqali kirish hali ochilmagan. Hozir ariza shaklini ko‘rishingiz va shu brauzerda qoralama tayyorlashingiz mumkin.</p><p>Haqiqiy shaxsiy ma’lumot kiritmang. Qoralama tashkilotchiga yuborilmaydi.</p>${btn("local", localStorage.draft ? "Davom ettirish" : "Qoralama yaratish")}`,
+      `<p>Umumiy baza hozircha ulanmagan. Hozir ariza shaklini ko‘rishingiz va shu brauzerda qoralama tayyorlashingiz mumkin.</p><p>Haqiqiy shaxsiy ma’lumot kiritmang. Qoralama tashkilotchiga yuborilmaydi.</p>${btn("local", localStorage.draft ? "Davom ettirish" : "Qoralama yaratish")}`,
     );
     $("#local").onclick = () => wizard();
     return;
   }
+  signIn();
+}
+const phoneField = () =>
+  input("login", "Telefon raqami", "+998", "tel", 'required autocomplete="username"');
+const newPassword = (l = "Parol (kamida 8 belgi, harf va raqam)") =>
+  input("password", l, "", "password", 'required minlength="8" autocomplete="new-password"');
+function signIn() {
   modal(
-    "Telefon orqali kirish",
-    `<form>${input("phone", "Telefon", "+998", "tel", 'required pattern="[+]998[0-9]{9}"')}<p>${esc(config.privacy)}</p><label><input type="checkbox" required>Ma’lumotlarimga ishlov berishga roziman</label>${submit("SMS kod olish")}</form>`,
+    "Kirish",
+    `<form>${input("login", "Telefon raqami yoki login", "", "text", 'required autocomplete="username" placeholder="+998 90 123 45 67"')}${input("password", "Parol", "", "password", 'required autocomplete="current-password"')}<div class="actions">${submit("Kirish")}${btn("signup", "Ro‘yxatdan o‘tish", "link")}</div></form><p><small>Parolni unutgan bo‘lsangiz, tashkilotchiga murojaat qiling. U vaqtinchalik parol beradi.</small></p>`,
   );
-  bind(async ({ phone }) => {
-    await api("otp", { phone });
-    modal(
-      "SMS tasdiqlash",
-      `<form>${input("otp", "6 xonali kod", "", "text", 'required inputmode="numeric" pattern="[0-9]{6}"')}<p>Kod 3 daqiqa amal qiladi.</p>${submit("Kirish")} ${btn("again", "Yangi kod", "link")}</form>`,
-    );
-    $("#again").onclick = login;
-    bind(async ({ otp }) => {
-      await api("login", { phone, otp });
-      await init();
-      cabinet();
-    });
+  $("#signup").onclick = signUp;
+  bind(async (d) => {
+    const v = await api("login", d);
+    if (v.staff) return (location.href = "/admin");
+    await enter();
   });
+}
+function signUp() {
+  modal(
+    "Ro‘yxatdan o‘tish",
+    `<form>${input("name", "Ism va familiya", "", "text", 'required maxlength="120" autocomplete="name"')}${phoneField()}${newPassword()}<p>${esc(config.privacy)}</p><label><input type="checkbox" required>Ma’lumotlarimga ishlov berishga roziman</label><div class="actions">${submit("Ro‘yxatdan o‘tish")}${btn("signin", "Hisobim bor", "link")}</div></form>`,
+  );
+  $("#signin").onclick = signIn;
+  bind(async (d) => {
+    await api("register", { ...d, consent: true });
+    await enter();
+  });
+}
+function changePassword(forced) {
+  modal(
+    forced ? "Yangi parol o‘rnating" : "Parolni almashtirish",
+    `<form>${input("old", forced ? "Vaqtinchalik parol" : "Joriy parol", "", "password", 'required autocomplete="current-password"')}${newPassword("Yangi parol (kamida 8 belgi, harf va raqam)")}${submit("Saqlash")}</form>`,
+  );
+  bind(async (d) => {
+    await api("password", d);
+    await enter();
+  });
+}
+async function enter() {
+  await init();
+  if (!account) throw Error("Kirish saqlanmadi. Brauzerda cookie yoqilganini tekshiring.");
+  // Carry a draft made before sign-in over to the shared account.
+  const local = localStorage.getItem("draft");
+  if (local && !account.staff && !account.must && !account.draft) {
+    const copy = JSON.parse(local);
+    await api("draft", { draft: copy });
+    account.draft = copy;
+    localStorage.removeItem("draft");
+  }
+  cabinet();
 }
 $("#login").onclick = login;
 function cabinet() {
+  if (account.staff) return (location.href = "/admin");
+  if (account.must) return changePassword(true);
   let a = account.submission;
   modal(
     "Shaxsiy kabinet",
-    `<p>${esc(account.phone)}</p>${a ? `<div class="panel"><b>${esc(a.code)} · v${a.revision}</b><p>${esc(a.status)} · ${money(a.amount)} so‘m</p><p>${new Date(Number(a.time)).toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" })}</p>${btn("receipt", "Kvitansiya / PDF", "link")}</div>` : ""}
-${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam</h3>${account.invites.map((t, i) => `<div class="panel">${esc(t.title)} · ${esc(t.leader)} · ${esc(t.role)}<p>${esc(t.state)}</p>${t.state === "Kutilmoqda" ? btn("accept" + i, "Tasdiqlash") + btn("reject" + i, "Rad etish", "link") : ""}</div>`).join("") || "Takliflar yo‘q"}<h3>Xabarlar</h3>${account.messages.map((m) => `<p>${esc(m)}</p>`).join("") || "Yangi xabar yo‘q"}<div class="actions">${account.staff ? btn("staff", "Xodimlar paneli") : ""}${btn("out", "Chiqish", "link")}</div>`,
+    `<p>${esc(account.name)} · ${esc(account.phone)}</p>${a ? `<div class="panel"><b>${esc(a.code)} · v${a.revision}</b><p>${esc(a.status)} · ${money(a.amount)} so‘m</p><p>${new Date(Number(a.time)).toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" })}</p>${btn("receipt", "Kvitansiya / PDF", "link")}</div>` : ""}
+${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam</h3>${(account.team || []).map((t) => `<div class="panel">${esc(t.phone)} · ${esc(t.role)}<p>${esc(t.state)}</p></div>`).join("")}${account.invites.map((t, i) => `<div class="panel">${esc(t.title)} · ${esc(t.leader)} · ${esc(t.role)}<p>${esc(t.state)}</p>${t.state === "Kutilmoqda" ? btn("accept" + i, "Tasdiqlash") + btn("reject" + i, "Rad etish", "link") : ""}</div>`).join("") || "<p>Sizga kelgan taklif yo‘q</p>"}<h3>Xabarlar</h3>${account.messages.map((m) => `<p>${esc(m)}</p>`).join("") || "Yangi xabar yo‘q"}<div class="actions">${btn("pass", "Parolni almashtirish", "link")}${btn("out", "Chiqish", "link")}</div>`,
   );
   $("#edit").onclick = () => wizard();
   if (account.award?.contract) {
@@ -565,7 +612,7 @@ ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam<
         };
     }),
   );
-  if (account.staff) $("#staff").onclick = staff;
+  $("#pass").onclick = () => changePassword();
   $("#out").onclick = async () => {
     await api("logout");
     location.reload();
@@ -665,9 +712,11 @@ function wizard(index) {
         `Jami ${money(total)} so‘m · Grant ${money(grant)} so‘m${over > 0 ? " · Limitdan " + money(over) + " so‘m ortiq" : ""}`;
     }
   }
-  let saving = Promise.resolve();
+  let saving = Promise.resolve(),
+    dirty = false;
   async function persist() {
     read();
+    dirty = false;
     let copy = structuredClone(d);
     saving = saving
       .catch(() => {})
@@ -683,7 +732,7 @@ function wizard(index) {
       status.setAttribute("aria-busy","true");
     }
     try { await saving; }
-    catch(e) { if(status) status.textContent="Saqlanmadi"; throw e; }
+    catch(e) { dirty = true; if(status) status.textContent="Saqlanmadi"; throw e; }
     finally {status?.removeAttribute("aria-busy");}
     if ($("#saved"))
       $("#saved").textContent = "Saqlandi · " + new Date().toLocaleTimeString();
@@ -728,14 +777,15 @@ function wizard(index) {
     ][i]();
     modal(
       `${i + 1}/7 · ${steps[i]}`,
-      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Mahalliy qoralama. Haqiqiy shaxsiy ma’lumot kiritmang.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlash", "link")}${submit(i < 6 ? "Davom etish" : account && config.open ? "Yuborish" : "Tekshirish")}</div><small role="status" id="saved"></small></form>`,
+      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Qoralama hozir faqat shu brauzerda. Boshqa qurilmadan ham ko‘rish uchun ro‘yxatdan o‘ting.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlash", "link")}${submit(i < 6 ? "Davom etish" : account && config.open ? "Yuborish" : "Tekshirish")}</div><small role="status" id="saved"></small></form>`,
     );
     read();
     $("#draft").oninput = () => {
       read();
+      dirty = true;
       $("#saved").textContent = "O‘zgarishlar hali saqlanmadi";
     };
-    auto = setInterval(() => persist().catch(fail), 15000);
+    auto = setInterval(() => dirty && persist().catch(fail), account ? 60000 : 15000);
     async function go(j) {
       d.step = j;
       try {
@@ -754,12 +804,14 @@ function wizard(index) {
         b.onclick = () => {
           if (k === "members" && d.members.length >= 4)
             return fail(Error("Jamoa to‘ldi."));
+          dirty = true;
           d[k].push({});
           render();
         };
         d[k].forEach(
           (o, j) =>
             ($("#del" + k + j).onclick = () => {
+              dirty = true;
               d[k].splice(j, 1);
               render();
             }),
@@ -800,7 +852,7 @@ function wizard(index) {
   dialog.addEventListener(
     "close",
     () => {
-      if ($("#draft")) persist().catch(fail);
+      if ($("#draft") && dirty) persist().catch(fail);
     },
     { once: true },
   );
@@ -811,7 +863,9 @@ async function init() {
     config = { ...config, ...v };
     account = v.account;
     $("#contact").textContent = v.contact || "";
-    if (account) $("#login").textContent = "Kabinet";
+    $("#login").innerHTML =
+      icon("user") + (account ? (account.staff ? "Panel" : "Kabinet") : "Kirish");
+    documents();
   } catch {
     $("#contact").textContent = "Server bilan bog‘lanib bo‘lmadi.";
   }
@@ -823,156 +877,6 @@ stats();
 show(0);
 results();
 init();
-
-async function staff() {
-  modal(
-    "Xodimni tasdiqlash",
-    "<form>" +
-      input("factor", "Ikkinchi omil", "", "password") +
-      submit("Tasdiqlash") +
-      "</form>",
-  );
-  bind(async ({ factor }) => {
-    let { rows, tickets = [] } = await api("queue", { factor });
-    modal(
-      "Xodimlar paneli",
-      `<p>Arizalar · ${rows.length}</p><input id="search" placeholder="Ariza kodi" aria-label="Ariza kodi">${rows.map((a, i) => `<div class="panel" data-code="${esc(a.code)}"><b>${esc(a.code)}</b><p>${esc(a.title || a.anonymous)}</p><p>${esc(a.status || a.stage)} · ${esc(a.regional)} ${esc(a.final)}</p>${account.staff !== "auditor" ? btn("view" + i, "Ochish") : ""}</div>`).join("")}${tickets.map((a, i) => `<div class="panel">${esc(a.body)} ${btn("ticket" + i, "Javob yozish", "link")}</div>`).join("")}`,
-    );
-    $("#search").oninput = (e) =>
-      all("[data-code]").forEach(
-        (el) =>
-          (el.hidden = !el.dataset.code.includes(
-            e.target.value.trim().toUpperCase(),
-          )),
-      );
-    tickets.forEach(
-      ({ id }, i) =>
-        ($("#ticket" + i).onclick = () => {
-          modal(
-            "Javob",
-            "<form>" +
-              input("reason", "Javob") +
-              submit("Yuborish") +
-              "</form>",
-          );
-          bind(async (d) => {
-            await api("answer", { ...d, code: id, factor });
-            dialog.close();
-          });
-        }),
-    );
-    rows.forEach(({ code, stage, anonymous }, i) => {
-      let el = $("#view" + i);
-      if (!el) return;
-      el.onclick = async () => {
-        try {
-          if (!["office", "expert"].includes(account.staff)) {
-            return manage(rows[i], factor);
-          }
-          if (stage) {
-            let criteria =
-              stage === "R"
-                ? [
-                    "Muammo dalillari",
-                    "Dasturga moslik",
-                    "Ish rejasi",
-                    "Narx asosi",
-                  ]
-                : ["Natija", "Yechim", "Sinov", "Davomiylik", "Savol-javob"];
-            modal(
-              code,
-              `<p>${esc(anonymous)}</p><form>${criteria.map((l, j) => select("level" + j, l, [0, 1, 2, 3, 4])).join("")}${input("reason", "Asos")}<label><input type="checkbox" required>Manfaatlar to‘qnashuvi yo‘q</label>${submit("Bahoni tasdiqlash")}</form>`,
-            );
-            bind(async (d) => {
-              await api("score", {
-                code,
-                factor,
-                stage,
-                levels: criteria.map((_, j) => +d["level" + j]),
-                checked: true,
-                reason: d.reason,
-              });
-              dialog.close();
-            });
-          } else {
-            let v = await api("inspect", { code, factor });
-            modal(
-              code,
-              `<pre style="white-space:pre-wrap">${esc(JSON.stringify(v.data, null, 2))}</pre><form>${select("operation", "Amal", ["Ekspertga yuborish", "Rad etish"])}${input("experts", "Ekspert raqamlari (vergul orqali)", "", "text", "")}<label>Anonim nusxa yoki rad etish asosi<textarea name="reason" required></textarea></label><label><input type="checkbox" required>Shaxs, hujjatlar va maxfiylik tekshirildi</label>${submit("Tasdiqlash")}</form>`,
-            );
-            bind(async (d) => {
-              await api(d.operation === "Rad etish" ? "rejectApp" : "assign", {
-                factor,
-                code,
-                checked: true,
-                anonymous: d.reason,
-                reason: d.reason,
-                experts: d.experts.split(",").map((x) => x.trim()),
-              });
-              dialog.close();
-            });
-          }
-        } catch (e) {
-          fail(e);
-        }
-      };
-    });
-  });
-}
-function manage(row, factor) {
-  const { code, id, payments = [] } = row;
-  let choices = {
-    chair: {
-      award: "Bayonnoma asosida grantni tasdiqlash",
-      contract: "Imzolangan shartnomani qayd etish",
-      publish: "Ochiq natijani e’lon qilish",
-    },
-    finance: { payment: "To‘lov qaydi", approve: "To‘lovni tasdiqlash" },
-    coordinator: { review: "Hisobotni tasdiqlash" },
-    appeals: { opinion: "Xulosa berish" },
-  }[account.staff];
-  let keys = Object.keys(choices);
-  modal(
-    code,
-    `<p>${esc(row.title)}</p>${row.amount ? money(row.amount) + " so‘m" : ""}${payments.map((p) => `<div class="panel">${esc(p.bank)} · ${p.part}-qism · ${money(p.amount)} so‘m · ${esc(p.proof)} · ${p.paid ? "Tasdiqlandi" : "Kutilmoqda"}</div>`).join("")}<form>${select("operation", "Amal", Object.values(choices))}<div id="params"></div><label><input type="checkbox" required>Hujjatlar, roziliklar va xarajatlar tekshirildi</label>${submit("Tasdiqlash")}</form>`,
-  );
-  let choice = $("[name=operation]");
-  (choice.onchange = () => {
-    let k = keys[choice.selectedIndex];
-    $("#params").innerHTML =
-      ({
-        award:
-          input("total", "Hay’at soni", "", "number") +
-          input("participants", "Qatnashganlar", "", "number"),
-        publish: input("title", "Ochiq nom", row.title),
-        payment:
-          input("bank", "Bank operatsiyasi raqami") +
-          select("part", "Qism", [1, 2]) +
-          input("amount", "Summa", "", "number"),
-        approve: input("bank", "Bank operatsiyasi raqami"),
-      }[k] || "") +
-      (["publish", "approve"].includes(k)
-        ? ""
-        : input(
-            "reason",
-            k === "contract"
-              ? "Shartnoma raqami va sanasi"
-              : "Asos va hujjat raqami",
-          ));
-  })();
-  bind(async (d) => {
-    for (let n of ["participants", "total", "amount", "part"])
-      if (d[n]) d[n] = Number(d[n]);
-    await api(keys[choice.selectedIndex], {
-      ...d,
-      factor,
-      code,
-      id,
-      checked: true,
-    });
-    modal("Saqlandi", esc(code));
-  });
-}
 
 // Reveal content immediately after the initial photo and a brief brand animation.
 const intro = $("#intro");
