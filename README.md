@@ -1,6 +1,6 @@
 # O‘zimizning O‘zbekiston
 
-[Ochiq sayt](https://ozimizning-ozbekiston.vercel.app) · 2027–2028 tanlovi uchun ishchi versiya
+[Ochiq sayt](https://grand-uz.vercel.app) · 2027–2028 tanlovi uchun ishchi versiya
 
 Hisoblar, qoralamalar, arizalar va sozlamalar umumiy bazada saqlanadi va istalgan qurilmadan ko‘rinadi. Qabul sanalarini administrator belgilaydi. Suratlar sun’iy intellekt yordamida yaratilgan, belgi vaqtinchalik. Word va Excel hujjatlari ishchi namuna.
 
