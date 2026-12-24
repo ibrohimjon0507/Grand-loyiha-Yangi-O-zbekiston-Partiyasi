@@ -44,5 +44,6 @@
       "includeFiles": "node_modules/@electric-sql/pglite/dist/*.{js,wasm,data}",
       "maxDuration": 30
     }
-  }
+  },
+  "buildCommand": "node scripts/check-store.js"
 }
