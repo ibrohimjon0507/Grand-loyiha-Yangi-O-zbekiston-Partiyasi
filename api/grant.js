@@ -1,6 +1,6 @@
 import { workflow } from "../lib/workflow.js";
 import { randomBytes } from "node:crypto";
-import { validate, estimate } from "../public/rules.js";
+import { validate, estimate, modern } from "../public/rules.js";
 import { average, score, finalists } from "../lib/scoring.js";
 import { database, connected } from "../lib/db.js";
 import {
@@ -33,7 +33,7 @@ const defaults = {
   close: "",
   contact: "",
   privacy:
-    "Telefon raqamingiz, ismingiz va loyiha ma’lumotlari arizani ko‘rib chiqish uchun umumiy serverda saqlanadi. Ularni faqat vakolatli tanlov xodimlari ko‘radi.",
+    "Telefon raqamingiz, ismingiz va loyiha maʼlumotlari arizani körib çiqiş uçun umumiy serverda saqlanadi. Ularni faqat vakolatli tanlov xodimlari köradi.",
   docs: {},
 };
 // "admin" and "+998 90 123-45-67" style input both become a stored login.
@@ -106,6 +106,9 @@ export default async function handler(req, res) {
         const [saved] = await q`select value from settings where key='config'`;
         const config = { ...defaults, ...saved?.value },
           year = config.year;
+        // The built-in notice may have been saved in the previous spelling.
+        if (modern(config.privacy) === defaults.privacy)
+          config.privacy = defaults.privacy;
         const { start, end, scheduled } = period(config);
         const open = scheduled && now >= start && now < end;
         const state = {
@@ -129,20 +132,20 @@ export default async function handler(req, res) {
           const login = normalize(b.login);
           requireThat(
             !limited("reg" + ip, 10, now, true),
-            "Urinishlar ko‘p. 15 daqiqadan so‘ng qayta urinib ko‘ring.",
+            "Urinişlar köp. 15 daqiqadan söng qayta urinib köring.",
             429,
           );
-          requireThat(validPhone(login), "Telefon raqamini tekshiring", 400);
+          requireThat(validPhone(login), "Telefon raqamini tekşiring", 400);
           requireThat(
             text(b.name) && b.name.length <= 120 && b.consent === true,
-            "Ism va rozilikni tekshiring",
+            "Ism va rozilikni tekşiring",
             400,
           );
           const problem = passwordProblem(b.password, login);
           requireThat(!problem, problem, 400);
           requireThat(
             !(await q`select 1 from accounts where login=${login}`).length,
-            "Bu raqam ro‘yxatdan o‘tgan. Parol bilan kiring.",
+            "Bu raqam röyxatdan ötgan. Parol bilan kiring.",
             409,
           );
           await q`insert into accounts(login,name,role,hash,must_change,created) values(${login},${b.name.trim()},null,${hashPassword(b.password)},false,${now})`;
@@ -154,13 +157,13 @@ export default async function handler(req, res) {
             key = "in" + ip + login;
           requireThat(
             !limited(key, 5, now),
-            "Urinishlar ko‘p. 15 daqiqadan so‘ng qayta urinib ko‘ring.",
+            "Urinişlar köp. 15 daqiqadan söng qayta urinib köring.",
             429,
           );
           const [u] = await q`select * from accounts where login=${login}`;
           if (!checkPassword(b.password ?? "", u?.hash) || u.disabled) {
             limited(key, 5, now, true);
-            requireThat(false, "Login yoki parol noto‘g‘ri", 401);
+            requireThat(false, "Login yoki parol notöğri", 401);
           }
           attempts.delete(key);
           await signIn(q, login, u.role);
@@ -237,12 +240,12 @@ export default async function handler(req, res) {
           const key = "pw" + user;
           requireThat(
             !limited(key, 5, now),
-            "Urinishlar ko‘p. 15 daqiqa kuting.",
+            "Urinişlar köp. 15 daqiqa kuting.",
             429,
           );
           if (!checkPassword(b.old ?? "", me.hash)) {
             limited(key, 5, now, true);
-            requireThat(false, "Joriy parol noto‘g‘ri", 403);
+            requireThat(false, "Joriy parol notöğri", 403);
           }
           const problem = passwordProblem(b.password, user);
           requireThat(!problem, problem, 400);
@@ -257,7 +260,7 @@ export default async function handler(req, res) {
           await q`insert into audit(actor,action,ref) values(${user},'password','')`;
           return;
         }
-        requireThat(!me.must_change, "Avval yangi parol o‘rnating", 403);
+        requireThat(!me.must_change, "Avval yangi parol örnating", 403);
         const code = String(b.code || "").slice(0, 60),
           key = id();
         const notify = async (p, m) =>
@@ -302,7 +305,7 @@ export default async function handler(req, res) {
                 Array.isArray(b.draft.members) &&
                 b.draft.members.length <= 4 &&
                 JSON.stringify(b.draft).length < 100000,
-              "Qoralamani tekshiring",
+              "Qoralamani tekşiring",
               400,
             );
             await q`insert into drafts values(${year},${user},${q.json(b.draft)}) on conflict(year,phone) do update set data=excluded.data`;
@@ -329,7 +332,7 @@ export default async function handler(req, res) {
           if (action === "invite") {
             requireThat(
               !a && d.members.length <= 4,
-              "Tarkibni o‘zgartirish yopiq",
+              "Tarkibni özgartiriş yopiq",
             );
             await q`delete from members where year=${year} and leader=${user}`;
             await q`delete from invites where year=${year} and leader=${user}`;
@@ -337,7 +340,7 @@ export default async function handler(req, res) {
             for (let m of d.members) {
               requireThat(
                 validPhone(m.phone) && m.phone !== user && text(m.role),
-                "Telefon yoki vazifani tekshiring",
+                "Telefon yoki vazifani tekşiring",
                 400,
               );
               await q`insert into invites values(${id()},${year},${m.phone},${user},${d.title},${m.role},'Kutilmoqda',${Math.min(now + 172800000, end)})`;
@@ -359,7 +362,7 @@ export default async function handler(req, res) {
           requireThat(!msg, msg, 400);
           requireThat(
             !d.external,
-            "Rozilik xati uchun yopiq ombor talab qilinadi",
+            "Rozilik xati uçun yopiq ombor talab qilinadi",
           );
           let accepted =
             await q`select * from invites where year=${year} and leader=${user} and state='Tasdiqlandi' for update`;
@@ -373,21 +376,21 @@ export default async function handler(req, res) {
                     t.title === d.title,
                 ),
               ),
-            "Jamoa tasdiqlari yetishmaydi",
+            "Jamoa tasdiqlari yetişmaydi",
           );
           await q`insert into members values(${year},${user},${user}) on conflict do nothing`;
           let [membership] =
             await q`select leader from members where year=${year} and phone=${user}`;
           requireThat(
             membership.leader === user,
-            "Boshqa loyihada ishtirok etyapsiz",
+            "Boşqa loyihada iştirok etyapsiz",
             409,
           );
           const newCode =
             a?.code || "OO-" + year + "-" + key.slice(0, 10).toUpperCase();
           let revision = b.revision + 1,
             amount = estimate(d).grant;
-          await q`insert into applications(year,phone,code,revision,status,amount,data,received) values(${year},${user},${newCode},${revision},'Shaxsni tekshirish kutilmoqda',${amount},${q.json(d)},${now}) on conflict(year,phone) do update set revision=excluded.revision,data=excluded.data,received=excluded.received,amount=excluded.amount,status=excluded.status`;
+          await q`insert into applications(year,phone,code,revision,status,amount,data,received) values(${year},${user},${newCode},${revision},'Şaxsni tekşiriş kutilmoqda',${amount},${q.json(d)},${now}) on conflict(year,phone) do update set revision=excluded.revision,data=excluded.data,received=excluded.received,amount=excluded.amount,status=excluded.status`;
           await q`insert into versions values(${newCode},${revision},${q.json(d)},${now})`;
           await notify(user, newCode + " · Ariza qabul qilindi");
           return { code: newCode, revision };
@@ -428,7 +431,7 @@ export default async function handler(req, res) {
               when = /^\d{4}-\d\d-\d\d$/;
             requireThat(
               Number.isInteger(c.year) && c.year >= 2026 && c.year <= 2100,
-              "Tanlov yilini tekshiring",
+              "Tanlov yilini tekşiring",
               400,
             );
             const dates = !!(c.open || c.close);
@@ -437,7 +440,7 @@ export default async function handler(req, res) {
                 (when.test(c.open) &&
                   when.test(c.close) &&
                   period(c).scheduled),
-              "Qabul kamida 20 kun davom etishi kerak. Sanalarni tekshiring.",
+              "Qabul kamida 20 kun davom etişi kerak. Sanalarni tekşiring.",
               400,
             );
             requireThat(
@@ -450,7 +453,7 @@ export default async function handler(req, res) {
               const v = String(c.docs?.[k] || "").trim();
               requireThat(
                 !v || /^https:\/\/[^\s"<>]+$/.test(v),
-                "Hujjat havolasi https:// bilan boshlansin",
+                "Hujjat havolasi https:// bilan boşlansin",
                 400,
               );
               if (v) docs[k] = v;
@@ -473,7 +476,7 @@ export default async function handler(req, res) {
               (/^[a-z][a-z0-9._-]{2,29}$/.test(login) || validPhone(login)) &&
                 text(b.name) &&
                 staffRoles.includes(b.role),
-              "Login (3–30 lotin harfi yoki raqam), ism va rolni tekshiring",
+              "Login (3–30 lotin harfi yoki raqam), ism va rolni tekşiring",
               400,
             );
             requireThat(
@@ -488,7 +491,7 @@ export default async function handler(req, res) {
           if (action === "accountReset" || action === "accountToggle") {
             requireThat(
               b.login !== user,
-              "O‘z hisobingiz uchun “Parolni almashtirish”dan foydalaning",
+              "Öz hisobingiz uçun “Parolni almaştiriş”dan foydalaning",
             );
             const [u] =
               await q`select login from accounts where login=${b.login}`;
@@ -507,7 +510,7 @@ export default async function handler(req, res) {
               text(b.holder) &&
                 b.holder.length <= 200 &&
                 ["Diplom", "Sertifikat"].includes(b.kind),
-              "Ma’lumotlarni tekshiring",
+              "Maʼlumotlarni tekşiring",
               400,
             );
             const cert = "UZ-" + year + "-" + key.slice(0, 8).toUpperCase();
@@ -570,7 +573,7 @@ export default async function handler(req, res) {
               await q`select expert,stage,points,reason from assignments where code=${code} order by stage,expert`,
           };
         }
-        requireThat(state.closed, "Bu amal qabul yopilgandan keyin ochiladi");
+        requireThat(state.closed, "Bu amal qabul yopilgandan keyin oçiladi");
         if (["finance", "chair", "coordinator", "appeals"].includes(role))
           return workflow({
             q,
@@ -612,7 +615,7 @@ export default async function handler(req, res) {
                 await q`select code,regional from applications where year=${year}`;
               requireThat(
                 finalists(rows).some((r) => r.code === code),
-                "Finalchilar ro‘yxatiga kirmagan",
+                "Finalçilar röyxatiga kirmagan",
               );
             }
             let existing =
@@ -622,7 +625,7 @@ export default async function handler(req, res) {
                 (existing.length === 3 &&
                   existing.every((e) => e.points !== null) &&
                   b.experts.length === 2),
-              "Uch ekspert yoki farq katta bo‘lsa yana ikki ekspert kerak",
+              "Uç ekspert yoki farq katta bölsa yana ikki ekspert kerak",
             );
             for (let e of b.experts) {
               requireThat(
@@ -634,7 +637,7 @@ export default async function handler(req, res) {
               );
               await q`insert into assignments(code,expert,stage) values(${code},${e},${stage})`;
             }
-            await q`update applications set anonymous=${b.anonymous},status=${stage === "R" ? "Hududiy baholash" : "Himoya"} where code=${code}`;
+            await q`update applications set anonymous=${b.anonymous},status=${stage === "R" ? "Hududiy baholaş" : "Himoya"} where code=${code}`;
             return;
           }
         }
@@ -685,8 +688,8 @@ export default async function handler(req, res) {
       error: e.status
         ? e.message
         : conflict
-          ? "Takroriy ishtirok yoki yozuv"
-          : "So‘rov bajarilmadi. Ma’lumotlarni tekshiring.",
+          ? "Takroriy iştirok yoki yozuv"
+          : "Sörov bajarilmadi. Maʼlumotlarni tekşiring.",
     });
   }
 }

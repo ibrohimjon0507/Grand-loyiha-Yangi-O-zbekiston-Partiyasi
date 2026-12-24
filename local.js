@@ -26,7 +26,7 @@ http
           ? "admin.html"
           : path.slice(1);
     if (
-      !/^[a-z0-9-]+\.(html|js|css|webp|svg|xlsx|docx)$/.test(file) ||
+      !/^[a-z0-9-]+\.(html|js|css|webp|svg|png|xlsx|docx)$/.test(file) ||
       !fs.existsSync("public/" + file)
     ) {
       res.writeHead(404);
@@ -39,6 +39,7 @@ http
         html: "text/html",
         js: "text/javascript",
         svg: "image/svg+xml",
+        png: "image/png",
         css: "text/css",
         webp: "image/webp",
         xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

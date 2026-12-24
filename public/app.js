@@ -116,18 +116,18 @@ const submit = (l) => `<button class="primary">${l}</button>`;
 const slides = [
   [
     "yoshlar",
-    "O‘zimizning<br>O‘zbekiston",
-    "18–30 yoshdagi yoshlar uchun 1 milliard so‘mlik respublika grantlar tanlovi.",
+    "Özimizning<br>Özbekiston",
+    "18–30 yoşdagi yoşlar uçun 1 milliard sömlik respublika grantlar tanlovi.",
   ],
   [
     "lab",
-    "G‘oyadan<br>ilk sinovgacha",
-    "Loyihangiz uchun 10, 25 yoki 50 million so‘mgacha grant turini tanlang.",
+    "Ğoyadan<br>ilk sinovgaça",
+    "Loyihangiz uçun 10, 25 yoki 50 million sömgaça grant turini tanlang.",
   ],
   [
     "green",
     "Bir jamoa,<br>bir maqsad",
-    "Yakka tartibda yoki 2–5 kishilik jamoa bilan ishtirok eting.",
+    "Yakka tartibda yoki 2–5 kişilik jamoa bilan iştirok eting.",
   ],
 ];
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -135,7 +135,7 @@ function play() {
   let b = $("#play");
   b.setAttribute(
     "aria-label",
-    paused ? "Karuselni yoqish" : "Karuselni to‘xtatish",
+    paused ? "Karuselni yoqiş" : "Karuselni töxtatiş",
   );
   b.innerHTML = paused
     ? icon("right")
@@ -179,14 +179,14 @@ function show(i) {
   $("#count").textContent = "0" + (slide+1) + " / 03";
   title = title.replace("<br>","<br><em>") + "</em>";
   let action = account?.draft
-    ? "Davom ettirish"
+    ? "Davom ettiriş"
     : config.open
-      ? "Ariza topshirish"
+      ? "Ariza topşiriş"
       : config.closed
         ? "Natijalar"
-        : "Qoidalarni ko‘rish";
+        : "Qoidalarni köriş";
   $("#copy").innerHTML =
-    `<div class="show"><span class="badge">Respublika grantlar tanlovi · ${config.year}</span><h1>${title}</h1><p>${desc}</p><div class="actions">${btn("cta", action + icon("arrow"))}${btn("types", slide === 1 ? "Hisoblash" : "Grant turlari", "glass")}</div></div>`;
+    `<div class="show"><span class="badge">Respublika grantlar tanlovi · ${config.year}</span><h1>${title}</h1><p>${desc}</p><div class="actions">${btn("cta", action + icon("arrow"))}${btn("types", slide === 1 ? "Hisoblaş" : "Grant turlari", "glass")}</div></div>`;
   $("#cta").onclick = account?.draft
     ? () => wizard()
     : config.open
@@ -225,13 +225,13 @@ $("#hero").onkeydown = (e) => {
 };
 function stats() {
   $(".stats").innerHTML = [
-    ["wallet", "1 mlrd so‘m", "Umumiy grant fondi"],
-    ["award", "40 tagacha", "G‘olib loyihalar"],
-    ["people", "18–30 yosh", "Ishtirokchilar yoshi"],
+    ["wallet", "1 mlrd söm", "Umumiy grant fondi"],
+    ["award", "40 tagaça", "Ğolib loyihalar"],
+    ["people", "18–30 yoş", "Iştirokçilar yoşi"],
     [
       "date",
       config.period || "Sentabr " + config.year,
-      config.period ? "Ariza qabul qilish" : "Qabul rejasi · 20 kun",
+      config.period ? "Ariza qabul qiliş" : "Qabul rejasi · 20 kun",
     ],
   ]
     .map(
@@ -243,7 +243,7 @@ function stats() {
 function rules() {
   modal(
     "Tanlov haqida",
-    `<p>“Yangi O‘zbekiston” partiyasining “O‘zimizning O‘zbekiston” tanlovi amaliy muammolarga yechim taklif qilgan yoshlarni qo‘llab-quvvatlaydi.</p><ul><li>Qabulning oxirgi kunida 18–30 yoshda bo‘lgan O‘zbekiston fuqarolari qatnashishi mumkin.</li><li>Har bir kishi faqat bitta loyihada, yakka yoki rahbar bilan jami 2–5 kishilik jamoada qatnashadi.</li><li>Partiyaga a’zolik, stipendiya kodi va talabalik talab etilmaydi.</li><li>Muammo dalili, loyiha pasporti, ish rejasi, natija ko‘rsatkichlari va asoslangan smeta kerak.</li><li>Hududiy bosqichda kamida 24/40, yakuniy reyting uchun jami kamida 70/100 ball zarur.</li></ul><p>${esc(config.period || "Qabul 2027-yil sentabr oyida 20 kun davom etishi rejalashtirilgan. Yakuniy nizom tasdiqlangach e’lon qilinadi.")}</p>${btn("start", config.open ? "Ariza topshirish" : "Loyihani tayyorlash")}</p>`,
+    `<p>“Yangi Özbekiston” partiyasining “Özimizning Özbekiston” tanlovi amaliy muammolarga yeçim taklif qilgan yoşlarni qöllab-quvvatlaydi.</p><ul><li>Qabulning oxirgi kunida 18–30 yoşda bölgan Özbekiston fuqarolari qatnaşişi mumkin.</li><li>Har bir kişi faqat bitta loyihada, yakka yoki rahbar bilan jami 2–5 kişilik jamoada qatnaşadi.</li><li>Partiyaga aʼzolik, stipendiya kodi va talabalik talab etilmaydi.</li><li>Muammo dalili, loyiha pasporti, iş rejasi, natija körsatkiçlari va asoslangan smeta kerak.</li><li>Hududiy bosqiçda kamida 24/40, yakuniy reyting uçun jami kamida 70/100 ball zarur.</li></ul><p>${esc(config.period || "Qabul 2027-yil sentabr oyida 20 kun davom etişi rejalaştirilgan. Yakuniy nizom tasdiqlangaç eʼlon qilinadi.")}</p>${btn("start", config.open ? "Ariza topşiriş" : "Loyihani tayyorlaş")}</p>`,
   );
   $("#start").onclick = () => (config.open ? login() : wizard());
 }
@@ -253,14 +253,14 @@ $('a[href="#tanlov"]').onclick = (e) => {
 };
 if (location.hash === "#tanlov") rules();
 const descriptions = [
-  "Kichik tashabbusni boshlash va dastlabki natijani sinab ko‘rish uchun.",
-  "Mahalliy yoki hududiy loyihani rivojlantirish uchun.",
-  "Sinalgan yechimni yangi hududlarga olib chiqish uchun.",
+  "Kiçik taşabbusni boşlaş va dastlabki natijani sinab köriş uçun.",
+  "Mahalliy yoki hududiy loyihani rivojlantiriş uçun.",
+  "Sinalgan yeçimni yangi hududlarga olib çiqiş uçun.",
 ];
 $(".cards").innerHTML = grants
   .map(
     (g, i) =>
-      `<article class="card" style="--tint:${["#def8ed", "#e1efff", "#efe6ff"][i]};--accent:${["#007553", "#115bd7", "#7037c9"][i]}"><img alt="" src="icon${i}.webp"><h3>${g}</h3><strong>${[10, 25, 50][i]} mln <small>so‘mgacha</small></strong><p>${descriptions[i]}</p><button>Batafsil ${icon("arrow")}</button></article>`,
+      `<article class="card" style="--tint:${["#def8ed", "#e1efff", "#efe6ff"][i]};--accent:${["#007553", "#115bd7", "#7037c9"][i]}"><img alt="" src="icon${i}.webp"><h3>${g}</h3><strong>${[10, 25, 50][i]} mln <small>sömgaça</small></strong><p>${descriptions[i]}</p><button>Batafsil ${icon("arrow")}</button></article>`,
   )
   .join("");
 all(".card").forEach(
@@ -268,7 +268,7 @@ all(".card").forEach(
     (el.onclick = () => {
       modal(
         grants[i],
-        `<h3>${[10, 25, 50][i]} mln so‘mgacha</h3><p>${descriptions[i]}</p><p>Masalan, ${["prototip uchun uskuna va sinov materiallari", "tumandagi ustaxona uchun jihozlar va o‘quv materiallari", "bir nechta hududdagi sinov maydonlari uchun jihozlar va xizmatlar"][i]}. Har bir xarajat uchun narx dalili kerak. ${i === 2 ? "Kengaytirish rejasi majburiy." : ""}</p><div class="actions">${btn("start", config.open ? "Ariza topshirish" : "Qoralama yaratish")}${btn("compute", "Hisoblash", "link")}</div>`,
+        `<h3>${[10, 25, 50][i]} mln sömgaça</h3><p>${descriptions[i]}</p><p>Masalan, ${["prototip uçun uskuna va sinov materiallari", "tumandagi ustaxona uçun jihozlar va öquv materiallari", "bir neçta hududdagi sinov maydonlari uçun jihozlar va xizmatlar"][i]}. Har bir xarajat uçun narx dalili kerak. ${i === 2 ? "Kengaytiriş rejasi majburiy." : ""}</p><div class="actions">${btn("start", config.open ? "Ariza topşiriş" : "Qoralama yaratiş")}${btn("compute", "Hisoblaş", "link")}</div>`,
       );
       $("#start").onclick = () => {
         selected = grants[i];
@@ -280,7 +280,7 @@ all(".card").forEach(
 function calculator(i = 0) {
   modal(
     "Grant kalkulyatori",
-    `<form>${select("grant", "Grant turi", grants, grants[i])}${input("total", "Loyiha qiymati (so‘m)", [10000000, 25000000, 50000000][i], "number", 'min="1" required')}${input("other", "Hamkor va shaxsiy hissa (so‘m)", 0, "number", 'min="0" required')}<div class="panel" id="sum" aria-live="polite"></div></form>`,
+    `<form>${select("grant", "Grant turi", grants, grants[i])}${input("total", "Loyiha qiymati (söm)", [10000000, 25000000, 50000000][i], "number", 'min="1" required')}${input("other", "Hamkor va şaxsiy hissa (söm)", 0, "number", 'min="0" required')}<div class="panel" id="sum" aria-live="polite"></div></form>`,
   );
   let f = $("#body form");
   (f.oninput = () => {
@@ -289,8 +289,8 @@ function calculator(i = 0) {
       b = Math.round(a * 0.6);
     $("#sum").innerHTML =
       !f.checkValidity() || a <= 0
-        ? "Summalarni tekshiring"
-        : `<b>Grant talabi — ${money(a)} so‘m</b><p>${a > limit ? "Limitdan " + money(a - limit) + " so‘m ortiq." : "Birinchi to‘lov (60%) — " + money(b) + " so‘m<br>Ikkinchi to‘lov (40%) — " + money(a - b) + " so‘m"}</p>`;
+        ? "Summalarni tekşiring"
+        : `<b>Grant talabi — ${money(a)} söm</b><p>${a > limit ? "Limitdan " + money(a - limit) + " söm ortiq." : "Birinçi tölov (60%) — " + money(b) + " söm<br>Ikkinçi tölov (40%) — " + money(a - b) + " söm"}</p>`;
   })();
   f.onsubmit = (e) => e.preventDefault();
 }
@@ -298,23 +298,23 @@ $("#calc").onclick = () => calculator();
 const stages = [
   [
     "Sentabr",
-    "Ariza topshirish",
-    "Yetti qadamni to‘ldiring. Qabul 20 kun davom etadi.",
+    "Ariza topşiriş",
+    "Yetti qadamni töldiring. Qabul 20 kun davom etadi.",
   ],
   [
     "Sentabr – oktabr",
-    "Tekshiruv",
-    "Kotibiyat hujjatlarni 5 ish kunida tekshiradi. Tuzatish uchun 2 ish kuni beriladi.",
+    "Tekşiruv",
+    "Kotibiyat hujjatlarni 5 iş kunida tekşiradi. Tuzatiş uçun 2 iş kuni beriladi.",
   ],
   [
     "Oktabr",
-    "Hududiy baholash",
-    "40 balldan kamida 24 ball olganlar orasidan 80 ta loyiha va chegara baliga tenglar finalga o‘tadi.",
+    "Hududiy baholaş",
+    "40 balldan kamida 24 ball olganlar orasidan 80 ta loyiha va çegara baliga tenglar finalga ötadi.",
   ],
   [
     "Oktabr",
     "Yakuniy himoya",
-    "7 daqiqa taqdimot, 5 daqiqa savol-javob. Himoya uchun 60 ballgacha beriladi.",
+    "7 daqiqa taqdimot, 5 daqiqa savol-javob. Himoya uçun 60 ballgaça beriladi.",
   ],
 ];
 $("#steps").innerHTML = stages
@@ -336,13 +336,13 @@ $("#calendar").onclick = () =>
     new Blob([
       config.period || "Dastlabki taqvim",
       ...stages.map((s) => "\n\n" + s.join("\n")),
-      "\n\nApellyatsiya — xabar olingach 3 ish kuni.\nOraliq hisobot — 15-fevral. Yakuniy hisobot — 31-may.",
+      "\n\nApellyatsiya — xabar olingaç 3 iş kuni.\nOraliq hisobot — 15-fevral. Yakuniy hisobot — 31-may.",
     ]),
   );
 let docs = [
-  ["Loyiha smetasi", "smeta.xlsx", 7037],
-  ["Ish rejasi", "reja.xlsx", 6290],
-  ["Loyiha pasporti", "pasport.docx", 38129],
+  ["Loyiha smetasi", "smeta.xlsx", 7063],
+  ["Iş rejasi", "reja.xlsx", 6313],
+  ["Loyiha pasporti", "pasport.docx", 37929],
 ];
 function documents() {
   $(".docs").innerHTML =
@@ -355,12 +355,12 @@ function documents() {
     [
       ["Tanlov nizomi", "nizom"],
       ["Partiya dasturi", "dastur"],
-      ["Shartnoma namunasi", "shartnoma"],
+      ["Şartnoma namunasi", "shartnoma"],
     ]
       .map(([n, key]) =>
         config.docs?.[key]
-          ? `<button data-link="${esc(config.docs[key])}">${icon("book")}<span>${n}<small>Hujjatni ochish</small></span>${icon("arrow")}</button>`
-          : `<div class="panel"><b>${n}</b><p>Tasdiqlangach e’lon qilinadi</p></div>`,
+          ? `<button data-link="${esc(config.docs[key])}">${icon("book")}<span>${n}<small>Hujjatni oçiş</small></span>${icon("arrow")}</button>`
+          : `<div class="panel"><b>${n}</b><p>Tasdiqlangaç eʼlon qilinadi</p></div>`,
       )
       .join("");
   all("[data-doc]").forEach(
@@ -379,27 +379,27 @@ function documents() {
 documents();
 $("#faq").innerHTML = [
   [
-    "Kimlar ishtirok etishi mumkin?",
-    "18–30 yoshdagi O‘zbekiston fuqarolari. O‘qish joyi va partiyaga a’zolik shart emas.",
+    "Kimlar iştirok etişi mumkin?",
+    "18–30 yoşdagi Özbekiston fuqarolari. Öqiş joyi va partiyaga aʼzolik şart emas.",
   ],
   [
-    "Jamoada nechta a’zo bo‘lishi mumkin?",
-    "Rahbar bilan jami 2–5 kishi. Har bir a’zo o‘z vazifasiga rozilik bildiradi.",
+    "Jamoada neçta aʼzo bölişi mumkin?",
+    "Rahbar bilan jami 2–5 kişi. Har bir aʼzo öz vazifasiga rozilik bildiradi.",
   ],
   [
-    "Grant mablag‘i qanday beriladi?",
-    "Shartnoma shartlari bajarilgach 60%, oraliq hisobot va xarajatlar tasdiqlangach qolgan 40% ajratiladi.",
+    "Grant mablaği qanday beriladi?",
+    "Şartnoma şartlari bajarilgaç 60%, oraliq hisobot va xarajatlar tasdiqlangaç qolgan 40% ajratiladi.",
   ],
   [
-    "Bahoga e’tiroz bildirish mumkinmi?",
-    "Xabarni olgach uch ish kuni ichida shaxsiy kabinet orqali asoslangan apellyatsiya yuboriladi.",
+    "Bahoga eʼtiroz bildiriş mumkinmi?",
+    "Xabarni olgaç uç iş kuni içida şaxsiy kabinet orqali asoslangan apellyatsiya yuboriladi.",
   ],
 ]
   .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
   .join("");
 function results() {
   $("#filters").innerHTML =
-    `<select aria-label="Yil">${options([...new Set([config.year, ...config.results.map((r) => r.year)])])}</select><select aria-label="Hudud">${options(["Barcha hududlar", ...regions])}</select><select aria-label="Grant">${options(["Barcha grantlar", ...grants])}</select><input aria-label="Ariza kodi" placeholder="Ariza kodi">`;
+    `<select aria-label="Yil">${options([...new Set([config.year, ...config.results.map((r) => r.year)])])}</select><select aria-label="Hudud">${options(["Barça hududlar", ...regions])}</select><select aria-label="Grant">${options(["Barça grantlar", ...grants])}</select><input aria-label="Ariza kodi" placeholder="Ariza kodi">`;
   let [y, r, g, c] = all("#filters>*");
   ($("#filters").oninput = () => {
     let rows = config.results.filter(
@@ -413,28 +413,28 @@ function results() {
       ? rows
           .map(
             (a) =>
-              `<article class="panel"><b>${esc(a.code)} · ${esc(a.title)}</b><p>${esc(a.region)} · ${esc(a.grant)} · ${a.score} ball · ${money(a.amount)} so‘m</p></article>`,
+              `<article class="panel"><b>${esc(a.code)} · ${esc(a.title)}</b><p>${esc(a.region)} · ${esc(a.grant)} · ${a.score} ball · ${money(a.amount)} söm</p></article>`,
           )
           .join("")
-      : `<p class="panel">${config.results.length ? "Mos natija topilmadi." : "Hozircha tasdiqlangan natijalar e’lon qilinmagan."}</p>`;
+      : `<p class="panel">${config.results.length ? "Mos natija topilmadi." : "Hozirça tasdiqlangan natijalar eʼlon qilinmagan."}</p>`;
   })();
 }
 $("#verify").onclick = () => {
   modal(
-    "Sertifikatni tekshirish",
-    `<form>${input("code", "Tekshiruv kodi")}${submit("Tekshirish")}</form>`,
+    "Sertifikatni tekşiriş",
+    `<form>${input("code", "Tekşiruv kodi")}${submit("Tekşiriş")}</form>`,
   );
   bind(async (d) => {
     let v = await api("verify", d);
     error.textContent = v.valid
       ? `Hujjat amal qiladi · ${v.kind} · ${v.holder}`
-      : "Bu kod bo‘yicha tasdiqlangan hujjat topilmadi.";
+      : "Bu kod böyiça tasdiqlangan hujjat topilmadi.";
   });
 };
 (($("#privacy").onclick = () =>
   modal(
     "Maxfiylik",
-    `<p>${esc(config.privacy || "Ro‘yxatdan o‘tmasdan yozilgan qoralama faqat shu brauzerda qoladi. Umumiy qurilmada uni o‘chiring.")}</p>${btn("clear", "Mahalliy qoralamani o‘chirish", "link")}`,
+    `<p>${esc(config.privacy || "Röyxatdan ötmasdan yozilgan qoralama faqat şu brauzerda qoladi. Umumiy qurilmada uni öçiring.")}</p>${btn("clear", "Mahalliy qoralamani öçiriş", "link")}`,
   )),
   $("#privacy").addEventListener(
     "click",
@@ -447,25 +447,25 @@ $("#verify").onclick = () => {
 $("#help").onclick = () => {
   if (!config.enabled)
     return modal(
-      "Savol yuborish",
-      "Murojaatlar xizmati hali ulanmagan. Aloqa raqami va ish vaqti tasdiqlangach e’lon qilinadi.",
+      "Savol yuboriş",
+      "Murojaatlar xizmati hali ulanmagan. Aloqa raqami va iş vaqti tasdiqlangaç eʼlon qilinadi.",
     );
   if (!account) return login();
   modal(
-    "Savol yuborish",
-    "<form>" + input("message", "Savolingiz") + submit("Yuborish") + "</form>",
+    "Savol yuboriş",
+    "<form>" + input("message", "Savolingiz") + submit("Yuboriş") + "</form>",
   );
   bind(async (d) => modal("Murojaat raqami", esc((await api("help", d)).code)));
 };
 
-import { task, cost, kpi } from "./rules.js";
+import { task, cost, kpi, modern } from "./rules.js";
 let selected, draft;
 function login() {
   if (account) return cabinet();
   if (!config.enabled) {
     modal(
-      "Shaxsiy kabinet",
-      `<p>Umumiy baza hozircha ulanmagan. Hozir ariza shaklini ko‘rishingiz va shu brauzerda qoralama tayyorlashingiz mumkin.</p><p>Haqiqiy shaxsiy ma’lumot kiritmang. Qoralama tashkilotchiga yuborilmaydi.</p>${btn("local", localStorage.draft ? "Davom ettirish" : "Qoralama yaratish")}`,
+      "Şaxsiy kabinet",
+      `<p>Umumiy baza hozirça ulanmagan. Hozir ariza şaklini körişingiz va şu brauzerda qoralama tayyorlaşingiz mumkin.</p><p>Haqiqiy şaxsiy maʼlumot kiritmang. Qoralama taşkilotçiga yuborilmaydi.</p>${btn("local", localStorage.draft ? "Davom ettiriş" : "Qoralama yaratiş")}`,
     );
     $("#local").onclick = () => wizard();
     return;
@@ -478,8 +478,8 @@ const newPassword = (l = "Parol (kamida 8 belgi, harf va raqam)") =>
   input("password", l, "", "password", 'required minlength="8" autocomplete="new-password"');
 function signIn() {
   modal(
-    "Kirish",
-    `<form>${input("login", "Telefon raqami yoki login", "", "text", 'required autocomplete="username" placeholder="+998 90 123 45 67"')}${input("password", "Parol", "", "password", 'required autocomplete="current-password"')}<div class="actions">${submit("Kirish")}${btn("signup", "Ro‘yxatdan o‘tish", "link")}</div></form><p><small>Parolni unutgan bo‘lsangiz, tashkilotchiga murojaat qiling. U vaqtinchalik parol beradi.</small></p>`,
+    "Kiriş",
+    `<form>${input("login", "Telefon raqami yoki login", "", "text", 'required autocomplete="username" placeholder="+998 90 123 45 67"')}${input("password", "Parol", "", "password", 'required autocomplete="current-password"')}<div class="actions">${submit("Kiriş")}${btn("signup", "Röyxatdan ötiş", "link")}</div></form><p><small>Parolni unutgan bölsangiz, taşkilotçiga murojaat qiling. U vaqtinçalik parol beradi.</small></p>`,
   );
   $("#signup").onclick = signUp;
   bind(async (d) => {
@@ -490,8 +490,8 @@ function signIn() {
 }
 function signUp() {
   modal(
-    "Ro‘yxatdan o‘tish",
-    `<form>${input("name", "Ism va familiya", "", "text", 'required maxlength="120" autocomplete="name"')}${phoneField()}${newPassword()}<p>${esc(config.privacy)}</p><label><input type="checkbox" required>Ma’lumotlarimga ishlov berishga roziman</label><div class="actions">${submit("Ro‘yxatdan o‘tish")}${btn("signin", "Hisobim bor", "link")}</div></form>`,
+    "Röyxatdan ötiş",
+    `<form>${input("name", "Ism va familiya", "", "text", 'required maxlength="120" autocomplete="name"')}${phoneField()}${newPassword()}<p>${esc(config.privacy)}</p><label><input type="checkbox" required>Maʼlumotlarimga işlov berişga roziman</label><div class="actions">${submit("Röyxatdan ötiş")}${btn("signin", "Hisobim bor", "link")}</div></form>`,
   );
   $("#signin").onclick = signIn;
   bind(async (d) => {
@@ -501,8 +501,8 @@ function signUp() {
 }
 function changePassword(forced) {
   modal(
-    forced ? "Yangi parol o‘rnating" : "Parolni almashtirish",
-    `<form>${input("old", forced ? "Vaqtinchalik parol" : "Joriy parol", "", "password", 'required autocomplete="current-password"')}${newPassword("Yangi parol (kamida 8 belgi, harf va raqam)")}${submit("Saqlash")}</form>`,
+    forced ? "Yangi parol örnating" : "Parolni almaştiriş",
+    `<form>${input("old", forced ? "Vaqtinçalik parol" : "Joriy parol", "", "password", 'required autocomplete="current-password"')}${newPassword("Yangi parol (kamida 8 belgi, harf va raqam)")}${submit("Saqlaş")}</form>`,
   );
   bind(async (d) => {
     await api("password", d);
@@ -511,7 +511,7 @@ function changePassword(forced) {
 }
 async function enter() {
   await init();
-  if (!account) throw Error("Kirish saqlanmadi. Brauzerda cookie yoqilganini tekshiring.");
+  if (!account) throw Error("Kiriş saqlanmadi. Brauzerda cookie yoqilganini tekşiring.");
   // Carry a draft made before sign-in over to the shared account.
   const local = localStorage.getItem("draft");
   if (local && !account.staff && !account.must && !account.draft) {
@@ -528,17 +528,17 @@ function cabinet() {
   if (account.must) return changePassword(true);
   let a = account.submission;
   modal(
-    "Shaxsiy kabinet",
-    `<p>${esc(account.name)} · ${esc(account.phone)}</p>${a ? `<div class="panel"><b>${esc(a.code)} · v${a.revision}</b><p>${esc(a.status)} · ${money(a.amount)} so‘m</p><p>${new Date(Number(a.time)).toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" })}</p>${btn("receipt", "Kvitansiya / PDF", "link")}</div>` : ""}
-${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam</h3>${(account.team || []).map((t) => `<div class="panel">${esc(t.phone)} · ${esc(t.role)}<p>${esc(t.state)}</p></div>`).join("")}${account.invites.map((t, i) => `<div class="panel">${esc(t.title)} · ${esc(t.leader)} · ${esc(t.role)}<p>${esc(t.state)}</p>${t.state === "Kutilmoqda" ? btn("accept" + i, "Tasdiqlash") + btn("reject" + i, "Rad etish", "link") : ""}</div>`).join("") || "<p>Sizga kelgan taklif yo‘q</p>"}<h3>Xabarlar</h3>${account.messages.map((m) => `<p>${esc(m)}</p>`).join("") || "Yangi xabar yo‘q"}<div class="actions">${btn("pass", "Parolni almashtirish", "link")}${btn("out", "Chiqish", "link")}</div>`,
+    "Şaxsiy kabinet",
+    `<p>${esc(account.name)} · ${esc(account.phone)}</p>${a ? `<div class="panel"><b>${esc(a.code)} · v${a.revision}</b><p>${esc(a.status)} · ${money(a.amount)} söm</p><p>${new Date(Number(a.time)).toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" })}</p>${btn("receipt", "Kvitansiya / PDF", "link")}</div>` : ""}
+${btn("edit", account.draft ? "Davom ettiriş" : "Ariza tayyorlaş")}<h3>Jamoam</h3>${(account.team || []).map((t) => `<div class="panel">${esc(t.phone)} · ${esc(t.role)}<p>${esc(t.state)}</p></div>`).join("")}${account.invites.map((t, i) => `<div class="panel">${esc(t.title)} · ${esc(t.leader)} · ${esc(t.role)}<p>${esc(t.state)}</p>${t.state === "Kutilmoqda" ? btn("accept" + i, "Tasdiqlaş") + btn("reject" + i, "Rad etiş", "link") : ""}</div>`).join("") || "<p>Sizga kelgan taklif yöq</p>"}<h3>Xabarlar</h3>${account.messages.map((m) => `<p>${esc(m)}</p>`).join("") || "Yangi xabar yöq"}<div class="actions">${btn("pass", "Parolni almaştiriş", "link")}${btn("out", "Çiqiş", "link")}</div>`,
   );
   $("#edit").onclick = () => wizard();
   if (account.award?.contract) {
     body.insertAdjacentHTML(
       "beforeend",
-      "<h3>Shartnoma</h3><p>" +
+      "<h3>Şartnoma</h3><p>" +
         esc(account.award.contract) +
-        "</p><h3>To‘lovlar</h3>" +
+        "</p><h3>Tölovlar</h3>" +
         account.payments
           .map(
             (p) =>
@@ -546,12 +546,12 @@ ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam<
               p.part +
               "-qism · " +
               money(p.amount) +
-              " so‘m · " +
+              " söm · " +
               (p.paid ? "Tasdiqlandi" : "Kutilmoqda") +
               "</p>",
           )
           .join("") +
-        btn("report", "Hisobot topshirish"),
+        btn("report", "Hisobot topşiriş"),
     );
     $("#report").onclick = () => {
       modal(
@@ -559,7 +559,7 @@ ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam<
         "<form>" +
           select("kind", "Hisobot turi", ["Oylik", "Oraliq", "Yakuniy"]) +
           '<label>Natija va xarajatlar<textarea name="message" required></textarea></label>' +
-          submit("Yuborish") +
+          submit("Yuboriş") +
           "</form>",
       );
       bind(async (d) =>
@@ -572,7 +572,7 @@ ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam<
       modal(
         "Ariza kvitansiyasi",
         document.querySelector("#body .panel").innerHTML +
-          btn("print", "Chop etish / PDF"),
+          btn("print", "Çop etiş / PDF"),
       );
       $("#receipt").remove();
       $("#appeal")?.remove();
@@ -587,8 +587,8 @@ ${btn("edit", account.draft ? "Davom ettirish" : "Ariza tayyorlash")}<h3>Jamoam<
         modal(
           "Apellyatsiya",
           "<form>" +
-            input("message", "E’tiroz va dalil") +
-            submit("Yuborish") +
+            input("message", "Eʼtiroz va dalil") +
+            submit("Yuboriş") +
             "</form>",
         );
         bind(async (d) =>
@@ -622,10 +622,10 @@ const steps = [
   "Profil",
   "Jamoa",
   "Loyiha pasporti",
-  "Ish rejasi",
+  "Iş rejasi",
   "Smeta",
   "Ilovalar",
-  "Yakuniy tekshiruv",
+  "Yakuniy tekşiruv",
 ];
 function wizard(index) {
   let d = (draft = structuredClone(
@@ -638,6 +638,9 @@ function wizard(index) {
         step: 0,
       },
   ));
+  // Drafts saved before the new alphabet keep matching the option lists.
+  if (d.region) d.region = modern(d.region);
+  for (const c of d.costs || []) if (c.funding) c.funding = modern(c.funding);
   if (selected) {
     d.grant = selected;
     selected = null;
@@ -673,7 +676,7 @@ function wizard(index) {
               ? select(
                   pre + "funding",
                   "Manba",
-                  ["Grant", "Hamkor", "Shaxsiy"],
+                  ["Grant", "Hamkor", "Şaxsiy"],
                   o.funding,
                 ) +
                 select(
@@ -683,16 +686,16 @@ function wizard(index) {
                   o.link,
                 )
               : ""
-          }${btn("del" + key + i, "O‘chirish", "link")}</div>`;
+          }${btn("del" + key + i, "Öçiriş", "link")}</div>`;
         })
         .join("") +
       btn(
         "add" + key,
         key === "members"
-          ? "A’zo qo‘shish"
+          ? "Aʼzo qöşiş"
           : key === "costs"
-            ? "Xarajat qo‘shish"
-            : "Vazifa qo‘shish",
+            ? "Xarajat qöşiş"
+            : "Vazifa qöşiş",
         "link",
       )
     );
@@ -709,7 +712,7 @@ function wizard(index) {
     if ($("#summary")) {
       let { grant, total, over } = estimate(d);
       $("#summary").textContent =
-        `Jami ${money(total)} so‘m · Grant ${money(grant)} so‘m${over > 0 ? " · Limitdan " + money(over) + " so‘m ortiq" : ""}`;
+        `Jami ${money(total)} söm · Grant ${money(grant)} söm${over > 0 ? " · Limitdan " + money(over) + " söm ortiq" : ""}`;
     }
   }
   let saving = Promise.resolve(),
@@ -745,45 +748,45 @@ function wizard(index) {
           surname: "Familiya",
           name: "Ism",
           middle: "Otasining ismi (ixtiyoriy)",
-          dob: "Tug‘ilgan sana",
-          contribution: "Shaxsiy hissa",
+          dob: "Tuğilgan sana",
+          contribution: "Şaxsiy hissa",
         }) +
-        `<label><input name="citizen" type="checkbox" ${d.citizen ? "checked" : ""}>O‘zbekiston fuqarosiman</label>`,
+        `<label><input name="citizen" type="checkbox" ${d.citizen ? "checked" : ""}>Özbekiston fuqarosiman</label>`,
       () =>
-        `<p>${d.members.length ? "Jamoa · " + (d.members.length + 1) + " kishi" : "Yakka tartibda"}. Rahbar bilan jami 5 kishigacha. Taklif uchun loyiha nomini kiriting.</p>${input("title", "Loyiha nomi", d.title)}${rows("members", { phone: "Telefon (+998…) ", role: "Vazifa" })}${account && d.members.length ? btn("invite", "Taklif yuborish") : ""}`,
+        `<p>${d.members.length ? "Jamoa · " + (d.members.length + 1) + " kişi" : "Yakka tartibda"}. Rahbar bilan jami 5 kişigaça. Taklif uçun loyiha nomini kiriting.</p>${input("title", "Loyiha nomi", d.title)}${rows("members", { phone: "Telefon (+998…) ", role: "Vazifa" })}${account && d.members.length ? btn("invite", "Taklif yuboriş") : ""}`,
       () =>
         select("grant", "Grant turi", grants, d.grant) +
         select("region", "Hudud", regions, d.region) +
         controls(d, fields) +
         input(
           "expansion",
-          "Kengaytirish rejasi (yirik grant uchun)",
+          "Kengaytiriş rejasi (yirik grant uçun)",
           d.expansion,
         ) +
-        input("previous", "Oldingi ishlar (mavjud bo‘lsa)", d.previous),
+        input("previous", "Oldingi işlar (mavjud bölsa)", d.previous),
       () =>
-        rows("tasks", task) + "<h3>Natija ko‘rsatkichi</h3>" + controls(d, kpi),
+        rows("tasks", task) + "<h3>Natija körsatkiçi</h3>" + controls(d, kpi),
       () => rows("costs", cost) + '<div id="summary" class="panel"></div>',
       () =>
-        `<p>Dalil uchun tekshiriladigan manba havolasini kiriting. Yopiq fayllar ombori ulanmaguncha hujjat yuklash imkoni yo‘q.</p>${input("source", "Dalil (https://)", d.source)}<label><input type="checkbox" name="external" ${d.external ? "checked" : ""}>Tashqi joy yoki uskuna uchun rozilik xati kerak</label>`,
+        `<p>Dalil uçun tekşiriladigan manba havolasini kiriting. Yopiq fayllar ombori ulanmagunça hujjat yuklaş imkoni yöq.</p>${input("source", "Dalil (https://)", d.source)}<label><input type="checkbox" name="external" ${d.external ? "checked" : ""}>Taşqi joy yoki uskuna uçun rozilik xati kerak</label>`,
       () =>
-        `<h3>${esc(d.title || "Nomsiz loyiha")}</h3><p>${esc(d.grant)} · ${esc(d.region)} · ${money(estimate(d).grant)} so‘m</p><details><summary>Loyiha pasporti</summary>${Object.entries(
+        `<h3>${esc(d.title || "Nomsiz loyiha")}</h3><p>${esc(d.grant)} · ${esc(d.region)} · ${money(estimate(d).grant)} söm</p><details><summary>Loyiha pasporti</summary>${Object.entries(
           fields,
         )
           .map(([k, l]) => `<p><b>${l}</b> · ${esc(d[k])}</p>`)
           .join(
             "",
-          )}</details>${btn("pdf", "Pasportni chop etish / PDF", "link")}<label><input name="confirmed" type="checkbox" ${d.confirmed ? "checked" : ""}>Mualliflik va ma’lumotlar to‘g‘riligini tasdiqlayman, shaxsiy ma’lumotlarga ishlov berishga roziman.</label><p>${!config.open ? "Rasmiy ariza qabuli ochilmagan." : ""}</p>`,
+          )}</details>${btn("pdf", "Pasportni çop etiş / PDF", "link")}<label><input name="confirmed" type="checkbox" ${d.confirmed ? "checked" : ""}>Mualliflik va maʼlumotlar töğriligini tasdiqlayman, şaxsiy maʼlumotlarga işlov berişga roziman.</label><p>${!config.open ? "Rasmiy ariza qabuli oçilmagan." : ""}</p>`,
     ][i]();
     modal(
       `${i + 1}/7 · ${steps[i]}`,
-      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Qoralama hozir faqat shu brauzerda. Boshqa qurilmadan ham ko‘rish uchun ro‘yxatdan o‘ting.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlash", "link")}${submit(i < 6 ? "Davom etish" : account && config.open ? "Yuborish" : "Tekshirish")}</div><small role="status" id="saved"></small></form>`,
+      `<progress value="${i + 1}" max="7"></progress>${!account ? "<p>Qoralama hozir faqat şu brauzerda. Boşqa qurilmadan ham köriş uçun röyxatdan öting.</p>" : ""}<form id="draft" novalidate>${content}<div class="actions">${i ? btn("back", "Orqaga", "link") : ""}${btn("save", "Saqlaş", "link")}${submit(i < 6 ? "Davom etiş" : account && config.open ? "Yuboriş" : "Tekşiriş")}</div><small role="status" id="saved"></small></form>`,
     );
     read();
     $("#draft").oninput = () => {
       read();
       dirty = true;
-      $("#saved").textContent = "O‘zgarishlar hali saqlanmadi";
+      $("#saved").textContent = "Özgarişlar hali saqlanmadi";
     };
     auto = setInterval(() => dirty && persist().catch(fail), account ? 60000 : 15000);
     async function go(j) {
@@ -803,7 +806,7 @@ function wizard(index) {
       if (b) {
         b.onclick = () => {
           if (k === "members" && d.members.length >= 4)
-            return fail(Error("Jamoa to‘ldi."));
+            return fail(Error("Jamoa töldi."));
           dirty = true;
           d[k].push({});
           render();
@@ -840,7 +843,7 @@ function wizard(index) {
       if (message) throw Error(message);
       if (!account || !config.open) {
         $("#saved").textContent =
-          "Asosiy maydonlar to‘ldirilgan. Ariza yuborilmadi.";
+          "Asosiy maydonlar töldirilgan. Ariza yuborilmadi.";
         return;
       }
       await api("submit", { revision: account.submission?.revision || 0 });
@@ -864,10 +867,10 @@ async function init() {
     account = v.account;
     $("#contact").textContent = v.contact || "";
     $("#login").innerHTML =
-      icon("user") + (account ? (account.staff ? "Panel" : "Kabinet") : "Kirish");
+      icon("user") + (account ? (account.staff ? "Panel" : "Kabinet") : "Kiriş");
     documents();
   } catch {
-    $("#contact").textContent = "Server bilan bog‘lanib bo‘lmadi.";
+    $("#contact").textContent = "Server bilan boğlanib bölmadi.";
   }
   stats();
   if (config.open || config.closed || account || config.year!==2027) show(slide);

@@ -1,32 +1,44 @@
-export const grants = ["Mikrogrant", "Rivojlanish granti", "Yirik grant"];
+export const grants = ["Mikrogrant", "Rivojlaniş granti", "Yirik grant"];
 export const regions = [
-  "Qoraqalpog‘iston Respublikasi",
+  "Qoraqalpoğiston Respublikasi",
   "Andijon",
   "Buxoro",
   "Jizzax",
-  "Qashqadaryo",
+  "Qaşqadaryo",
   "Navoiy",
   "Namangan",
   "Samarqand",
   "Surxondaryo",
   "Sirdaryo",
-  "Toshkent viloyati",
-  "Farg‘ona",
+  "Toşkent viloyati",
+  "Farğona",
   "Xorazm",
-  "Toshkent shahri",
+  "Toşkent şahri",
 ];
+// Converts the previous Uzbek Latin spelling to the new alphabet.
+export const modern = (s) =>
+  String(s)
+    .replace(/o[‘’]/g, "ö")
+    .replace(/O[‘’]/g, "Ö")
+    .replace(/g[‘’]/g, "ğ")
+    .replace(/G[‘’]/g, "Ğ")
+    .replace(/’/g, "ʼ")
+    .replace(/sh/g, "ş")
+    .replace(/S[hH]/g, "Ş")
+    .replace(/ch/g, "ç")
+    .replace(/C[hH]/g, "Ç");
 export const fields = {
   title: "Loyiha nomi",
-  district: "Tuman yoki shahar",
-  reason: "Grant turini tanlash sababi",
+  district: "Tuman yoki şahar",
+  reason: "Grant turini tanlaş sababi",
   problem: "Muammo",
-  scale: "Muammo ko‘lami",
+  scale: "Muammo kölami",
   source: "Dalil manbasi (https://)",
-  gap: "Mavjud usul kamchiligi",
+  gap: "Mavjud usul kamçiligi",
   purpose: "Dasturdagi maqsad",
   impact: "Loyiha hissasi",
-  solution: "Yechim",
-  users: "Foydalanuvchilar",
+  solution: "Yeçim",
+  users: "Foydalanuvçilar",
   novelty: "Yangilik",
   site: "Sinov joyi",
   risk: "Xavf",
@@ -61,9 +73,9 @@ export function eligible(dob, end) {
 }
 export const task = {
   task: "Vazifa",
-  start: "Boshlanish",
-  end: "Tugash",
-  owner: "Mas’ul",
+  start: "Boşlaniş",
+  end: "Tugaş",
+  owner: "Masʼul",
   result: "Natija",
   criterion: "Qabul mezoni",
 };
@@ -72,19 +84,19 @@ export const cost = {
   category: "Toifa",
   unit: "Birlik",
   qty: "Miqdor",
-  price: "Birlik narxi (so‘m)",
+  price: "Birlik narxi (söm)",
   proof: "Narx dalili",
   need: "Zarurat",
 };
 export const kpi = {
-  metric: "Ko‘rsatkich",
-  unit: "O‘lchov birligi",
-  initial: "Boshlang‘ich qiymat",
+  metric: "Körsatkiç",
+  unit: "Ölçov birligi",
+  initial: "Boşlanğiç qiymat",
   target: "Maqsad",
-  method: "O‘lchash usuli",
+  method: "Ölçaş usuli",
   reference: "Manba",
-  date: "O‘lchov sanasi",
-  responsible: "Mas’ul",
+  date: "Ölçov sanasi",
+  responsible: "Masʼul",
 };
 const filled = (d, k) =>
   Object.keys(k).every((n) => typeof d[n] === "string" && d[n].trim());
@@ -95,14 +107,14 @@ export function validate(d, end) {
     !d.dob ||
     !eligible(d.dob, end)
   )
-    return "Profilni tekshiring. Yosh 18–30 oralig‘ida bo‘lishi kerak.";
+    return "Profilni tekşiring. Yoş 18–30 oraliğida bölişi kerak.";
   if (
     !Array.isArray(d.members) ||
     d.members.length > 4 ||
     d.members.some((m) => !m.role?.trim() || !/^\+998\d{9}$/.test(m.phone)) ||
     new Set(d.members.map((m) => m.phone)).size !== d.members.length
   )
-    return "Jamoa a’zolarini tekshiring.";
+    return "Jamoa aʼzolarini tekşiring.";
   if (
     !grants.includes(d.grant) ||
     !regions.includes(d.region) ||
@@ -112,9 +124,9 @@ export function validate(d, end) {
     /\d{7}|@/.test(d.title) ||
     !/^https:\/\/[^\s.]+\.\S+/.test(d.source)
   )
-    return "Pasport maydonlarini, loyiha nomini (10–180 belgi) va dalil havolasini tekshiring.";
+    return "Pasport maydonlarini, loyiha nomini (10–180 belgi) va dalil havolasini tekşiring.";
   if (d.grant === grants[2] && !d.expansion?.trim())
-    return "Kengaytirish rejasini kiriting.";
+    return "Kengaytiriş rejasini kiriting.";
   if (
     !d.tasks.length ||
     d.tasks.some(
@@ -126,14 +138,14 @@ export function validate(d, end) {
     ) ||
     !filled(d, kpi)
   )
-    return "Ish rejasi, sanalar va ko‘rsatkichlarni tekshiring.";
+    return "Iş rejasi, sanalar va körsatkiçlarni tekşiring.";
   if (
     !d.costs.length ||
     d.costs.some(
       (c) =>
         !filled(c, cost) ||
         !d.tasks.some((t) => t.task === c.link) ||
-        !["Grant", "Hamkor", "Shaxsiy"].includes(c.funding) ||
+        !["Grant", "Hamkor", "Şaxsiy"].includes(c.funding) ||
         !(
           /^\d+(\.\d{1,3})?$/.test(c.qty) &&
           +c.qty > 0 &&
@@ -144,12 +156,12 @@ export function validate(d, end) {
         ),
     )
   )
-    return "Smetadagi qiymatlar, vazifa va narx dalilini tekshiring.";
+    return "Smetadagi qiymatlar, vazifa va narx dalilini tekşiring.";
   let { grant, over } = estimate(d);
   if (!grant || over > 0)
     return over > 0
-      ? "Limitdan " + money(over) + " so‘m ortiq."
-      : "Grant summasi musbat bo‘lishi kerak.";
+      ? "Limitdan " + money(over) + " söm ortiq."
+      : "Grant summasi musbat bölişi kerak.";
   if (!d.confirmed) return "Yakuniy tasdiq kerak.";
   return "";
 }

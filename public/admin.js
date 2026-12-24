@@ -17,24 +17,24 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const roles = {
-  admin: "Bosh administrator",
+  admin: "Boş administrator",
   office: "Kotibiyat",
   expert: "Ekspert",
-  chair: "Hay’at raisi",
-  appeals: "Apellyatsiya hay’ati",
+  chair: "Hayʼat raisi",
+  appeals: "Apellyatsiya hayʼati",
   coordinator: "Koordinator",
   finance: "Moliya",
   auditor: "Auditor",
 };
 const actionNames = {
-  register: "Ro‘yxatdan o‘tish",
-  password: "Parol almashtirildi",
+  register: "Röyxatdan ötiş",
+  password: "Parol almaştirildi",
   config: "Sozlamalar saqlandi",
-  staffAdd: "Xodim qo‘shildi",
+  staffAdd: "Xodim qöşildi",
   accountReset: "Parol tiklandi",
-  accountToggle: "Hisob holati o‘zgardi",
+  accountToggle: "Hisob holati özgardi",
   certAdd: "Hujjat berildi",
-  certToggle: "Hujjat holati o‘zgardi",
+  certToggle: "Hujjat holati özgardi",
   submit: "Ariza yuborildi",
   invite: "Jamoa taklifi",
   accept: "Taklif qabul qilindi",
@@ -43,13 +43,13 @@ const actionNames = {
   answer: "Savolga javob",
   rejectApp: "Ariza rad etildi",
   assign: "Ekspert biriktirildi",
-  score: "Baho qo‘yildi",
+  score: "Baho qöyildi",
   award: "Grant tasdiqlandi",
-  contract: "Shartnoma",
-  publish: "Natija e’lon qilindi",
-  payment: "To‘lov qaydi",
-  approve: "To‘lov tasdig‘i",
-  review: "Hisobot tasdig‘i",
+  contract: "Şartnoma",
+  publish: "Natija eʼlon qilindi",
+  payment: "Tölov qaydi",
+  approve: "Tölov tasdiği",
+  review: "Hisobot tasdiği",
   report: "Hisobot",
   appeal: "Apellyatsiya",
   opinion: "Apellyatsiya xulosasi",
@@ -111,7 +111,7 @@ const bindModal = (fn) => bind($("#body form"), fn, $("#error"));
 const input = (n, l, v = "", t = "text", attrs = "required") =>
   `<label>${l}<input type="${t}" name="${n}" value="${esc(v)}" ${attrs}></label>`;
 const secret = (n, l, auto) =>
-  `<label>${l}<span class="pw"><input type="password" name="${n}" autocomplete="${auto}" required><button type="button" data-show>Ko‘rsatish</button></span></label>`;
+  `<label>${l}<span class="pw"><input type="password" name="${n}" autocomplete="${auto}" required><button type="button" data-show>Körsatiş</button></span></label>`;
 const options = (a, v) =>
   a
     .map(
@@ -137,20 +137,20 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const i = b.previousElementSibling;
   i.type = i.type === "password" ? "text" : "password";
-  b.textContent = i.type === "password" ? "Ko‘rsatish" : "Yashirish";
+  b.textContent = i.type === "password" ? "Körsatiş" : "Yaşiriş";
 });
 
 // ---- sign-in
 function gate(message = "", must = false) {
   $("#app").innerHTML =
-    `<div class="gate"><div class="gate-photo"><div><h1>O‘zimizning O‘zbekiston</h1><p>Grantlar tanlovini boshqarish. Arizalar, baholash, natijalar va xodimlar bitta joyda.</p></div></div>
-  <main class="gate-form"><span class="brand"><img src="/logo.svg" alt="">Yangi O‘zbekiston<br>partiyasi</span>
+    `<div class="gate"><div class="gate-photo"><div><h1>Özimizning Özbekiston</h1><p>Grantlar tanlovini boşqariş. Arizalar, baholaş, natijalar va xodimlar bitta joyda.</p></div></div>
+  <main class="gate-form"><span class="brand"><img src="/logo.png" alt="">Yangi Özbekiston<br>partiyasi</span>
   ${
     must
-      ? `<h2>Yangi parol o‘rnating</h2><p>Vaqtinchalik parol bir marta ishlatiladi. Davom etish uchun o‘z parolingizni tanlang.</p><form>${secret("old", "Vaqtinchalik parol", "current-password")}${secret("password", "Yangi parol (kamida 8 belgi, harf va raqam)", "new-password")}${secret("again", "Yangi parolni takrorlang", "new-password")}${save("Saqlash va davom etish")}</form>`
-      : `<h2>Boshqaruv paneliga kirish</h2><p>Administrator va tanlov xodimlari uchun.</p><form>${input("login", "Login", "", "text", 'required autocomplete="username" autocapitalize="none"')}${secret("password", "Parol", "current-password")}${save("Kirish")}</form>`
+      ? `<h2>Yangi parol örnating</h2><p>Vaqtinçalik parol bir marta işlatiladi. Davom etiş uçun öz parolingizni tanlang.</p><form>${secret("old", "Vaqtinçalik parol", "current-password")}${secret("password", "Yangi parol (kamida 8 belgi, harf va raqam)", "new-password")}${secret("again", "Yangi parolni takrorlang", "new-password")}${save("Saqlaş va davom etiş")}</form>`
+      : `<h2>Boşqaruv paneliga kiriş</h2><p>Administrator va tanlov xodimlari uçun.</p><form>${input("login", "Login", "", "text", 'required autocomplete="username" autocapitalize="none"')}${secret("password", "Parol", "current-password")}${save("Kiriş")}</form>`
   }
-  <p class="message" role="alert">${esc(message)}</p><a class="back" href="/">Saytga qaytish</a></main></div>`;
+  <p class="message" role="alert">${esc(message)}</p><a class="back" href="/">Saytga qaytiş</a></main></div>`;
   bind(
     $(".gate-form form"),
     async (d) => {
@@ -192,7 +192,7 @@ const pages = () =>
         apps: "Arizalar",
         questions: "Savollar",
         staff: "Xodimlar",
-        users: "Foydalanuvchilar",
+        users: "Foydalanuvçilar",
         certs: "Diplom va sertifikatlar",
         settings: "Sozlamalar",
         audit: "Amallar tarixi",
@@ -202,34 +202,34 @@ const pages = () =>
       : {
           apps:
             {
-              expert: "Baholash",
+              expert: "Baholaş",
               appeals: "Apellyatsiyalar",
               coordinator: "Hisobotlar",
-              finance: "To‘lovlar",
+              finance: "Tölovlar",
             }[account.staff] || "Arizalar",
         };
 function shell() {
   const p = pages();
   $("#app").innerHTML =
-    `<div class="shell"><aside class="side"><a class="brand" href="/"><img src="/logo.svg" alt="">Boshqaruv<br>paneli</a>${Object.entries(
+    `<div class="shell"><aside class="side"><a class="brand" href="/"><img src="/logo.png" alt="">Boşqaruv<br>paneli</a>${Object.entries(
       p,
     )
       .map(([k, l]) => `<button data-page="${k}">${l}</button>`)
       .join(
         "",
-      )}<span class="spacer"></span><a class="item" href="/">Saytni ochish</a><button id="pass">Parolni almashtirish</button><button id="out">Chiqish</button></aside><main class="view"></main></div>`;
+      )}<span class="spacer"></span><a class="item" href="/">Saytni oçiş</a><button id="pass">Parolni almaştiriş</button><button id="out">Çiqiş</button></aside><main class="view"></main></div>`;
   all("[data-page]").forEach(
     (b) => (b.onclick = () => (location.hash = b.dataset.page)),
   );
   $("#pass").onclick = () => {
     modal(
-      "Parolni almashtirish",
-      `<form>${secret("old", "Joriy parol", "current-password")}${secret("password", "Yangi parol (kamida 8 belgi, harf va raqam)", "new-password")}${secret("again", "Yangi parolni takrorlang", "new-password")}${save("Saqlash")}</form>`,
+      "Parolni almaştiriş",
+      `<form>${secret("old", "Joriy parol", "current-password")}${secret("password", "Yangi parol (kamida 8 belgi, harf va raqam)", "new-password")}${secret("again", "Yangi parolni takrorlang", "new-password")}${save("Saqlaş")}</form>`,
     );
     bindModal(async (d) => {
       await changePassword(d);
       dialog.close();
-      toast("Parol almashtirildi. Boshqa qurilmalardagi seanslar yopildi.");
+      toast("Parol almaştirildi. Boşqa qurilmalardagi seanslar yopildi.");
     });
   };
   $("#out").onclick = async () => {
@@ -265,7 +265,7 @@ async function open() {
 function reveal(v, title) {
   modal(
     title,
-    `<p>Login</p><p class="secret">${esc(v.login)}</p><p>Vaqtinchalik parol</p><p class="secret">${esc(v.password)}</p><p>Parol faqat hozir ko‘rsatiladi. Uni egasiga shaxsan yetkazing. Birinchi kirishda yangi parol so‘raladi.</p>`,
+    `<p>Login</p><p class="secret">${esc(v.login)}</p><p>Vaqtinçalik parol</p><p class="secret">${esc(v.password)}</p><p>Parol faqat hozir körsatiladi. Uni egasiga şaxsan yetkazing. Birinçi kirişda yangi parol söraladi.</p>`,
   );
 }
 async function act(name, data, message) {
@@ -289,14 +289,14 @@ const accountTag = (u) =>
 const accountButtons = (u) =>
   u.login === account.phone
     ? "Siz"
-    : `<button class="link" data-reset="${esc(u.login)}">Parolni tiklash</button><button class="link" data-toggle="${esc(u.login)}">${u.disabled ? "Ochish" : "Bloklash"}</button>`;
+    : `<button class="link" data-reset="${esc(u.login)}">Parolni tiklaş</button><button class="link" data-toggle="${esc(u.login)}">${u.disabled ? "Oçiş" : "Bloklaş"}</button>`;
 function accountActions() {
   all("[data-reset]").forEach(
     (b) =>
       (b.onclick = () => {
         modal(
-          "Parolni tiklash",
-          `<p>${esc(b.dataset.reset)} uchun eski parol bekor bo‘ladi va barcha seanslari yopiladi.</p><form>${save("Vaqtinchalik parol yaratish")}</form>`,
+          "Parolni tiklaş",
+          `<p>${esc(b.dataset.reset)} uçun eski parol bekor böladi va barça seanslari yopiladi.</p><form>${save("Vaqtinçalik parol yaratiş")}</form>`,
         );
         bindModal(async () => {
           const v = await api("accountReset", { login: b.dataset.reset });
@@ -311,7 +311,7 @@ function accountActions() {
         act(
           "accountToggle",
           { login: b.dataset.toggle },
-          "Hisob holati o‘zgardi",
+          "Hisob holati özgardi",
         )),
   );
 }
@@ -362,14 +362,14 @@ const screens = {
   async home() {
     const { counts: c, config: s } = await api("overview");
     const steps = [
-      [s.contact, "Aloqa ma’lumotlarini kiriting", "settings"],
+      [s.contact, "Aloqa maʼlumotlarini kiriting", "settings"],
       [s.open, "Qabul sanalarini belgilang", "settings"],
-      [s.docs?.nizom, "Tasdiqlangan nizom havolasini qo‘ying", "settings"],
+      [s.docs?.nizom, "Tasdiqlangan nizom havolasini qöying", "settings"],
     ].filter(([done]) => !done);
     return {
-      html: `<div class="numbers"><div><b>${c.applications}</b>Yuborilgan ariza</div><div><b>${c.drafts}</b>Qoralama</div><div><b>${c.users}</b>Foydalanuvchi</div><div><b>${c.awards} / 40</b>Tasdiqlangan grant</div><div><b>${money(c.spent / 1e6)} mln</b>1 000 mln so‘mdan ajratilgan</div></div>
-      <div class="box"><h3>Qabul holati</h3><p>${config.open ? "Qabul ochiq · " + esc(config.period) : config.closed ? "Qabul yakunlangan. Baholash bosqichi ochiq." : config.period ? "Qabul rejalashtirilgan · " + esc(config.period) : "Qabul sanasi belgilanmagan. Foydalanuvchilar ro‘yxatdan o‘tib, qoralama tayyorlay oladi."}</p></div>
-      ${steps.length ? `<div class="box"><h3>Bajarilishi kerak</h3>${steps.map(([, l, to]) => `<p><button class="link" data-go="${to}">${l}</button></p>`).join("")}</div>` : ""}`,
+      html: `<div class="numbers"><div><b>${c.applications}</b>Yuborilgan ariza</div><div><b>${c.drafts}</b>Qoralama</div><div><b>${c.users}</b>Foydalanuvçi</div><div><b>${c.awards} / 40</b>Tasdiqlangan grant</div><div><b>${money(c.spent / 1e6)} mln</b>1 000 mln sömdan ajratilgan</div></div>
+      <div class="box"><h3>Qabul holati</h3><p>${config.open ? "Qabul oçiq · " + esc(config.period) : config.closed ? "Qabul yakunlangan. Baholaş bosqiçi oçiq." : config.period ? "Qabul rejalaştirilgan · " + esc(config.period) : "Qabul sanasi belgilanmagan. Foydalanuvçilar röyxatdan ötib, qoralama tayyorlay oladi."}</p></div>
+      ${steps.length ? `<div class="box"><h3>Bajarilişi kerak</h3>${steps.map(([, l, to]) => `<p><button class="link" data-go="${to}">${l}</button></p>`).join("")}</div>` : ""}`,
       ready: () =>
         all("[data-go]").forEach(
           (b) => (b.onclick = () => (location.hash = b.dataset.go)),
@@ -387,9 +387,9 @@ const screens = {
           ["Kod", "Mazmun", "Holat", ""],
           q.rows.map(
             (r, i) =>
-              `<tr><td><b>${esc(r.code)}</b></td><td>${esc((r.title || r.anonymous || "").slice(0, 160))}</td><td>${esc({ R: "Hududiy bosqich", F: "Yakuniy himoya" }[r.stage] || r.status || (r.amount ? money(r.amount) + " so‘m" : ""))}</td><td><button class="link" data-row="${i}">Ochish</button></td></tr>`,
+              `<tr><td><b>${esc(r.code)}</b></td><td>${esc((r.title || r.anonymous || "").slice(0, 160))}</td><td>${esc({ R: "Hududiy bosqiç", F: "Yakuniy himoya" }[r.stage] || r.status || (r.amount ? money(r.amount) + " söm" : ""))}</td><td><button class="link" data-row="${i}">Oçiş</button></td></tr>`,
           ),
-          "Hozircha sizga biriktirilgan ish yo‘q.",
+          "Hozirça sizga biriktirilgan iş yöq.",
         )}</div>`,
         ready: () =>
           all("[data-row]").forEach(
@@ -401,7 +401,7 @@ const screens = {
           ),
       };
     return {
-      html: `<div class="box"><div class="filters"><input id="find" placeholder="Kod yoki loyiha nomi" aria-label="Qidirish"><select id="fr" aria-label="Hudud">${options([["", "Barcha hududlar"], ...same(regions)])}</select><select id="fg" aria-label="Grant">${options([["", "Barcha grantlar"], ...same(grants)])}</select><button class="link" id="csv">CSV yuklash</button></div><div id="rows"></div></div>`,
+      html: `<div class="box"><div class="filters"><input id="find" placeholder="Kod yoki loyiha nomi" aria-label="Qidiriş"><select id="fr" aria-label="Hudud">${options([["", "Barça hududlar"], ...same(regions)])}</select><select id="fg" aria-label="Grant">${options([["", "Barça grantlar"], ...same(grants)])}</select><button class="link" id="csv">CSV yuklaş</button></div><div id="rows"></div></div>`,
       ready() {
         let shown = q.rows;
         const draw = () => {
@@ -413,14 +413,14 @@ const screens = {
               (!$("#fg").value || r.grant === $("#fg").value),
           );
           $("#rows").innerHTML = table(
-            ["Kod", "Loyiha", "Hudud", "Summa, so‘m", "Ball", "Holat", ""],
+            ["Kod", "Loyiha", "Hudud", "Summa, söm", "Ball", "Holat", ""],
             shown.map(
               (r, i) =>
-                `<tr><td><b>${esc(r.code)}</b></td><td>${esc(r.title)}</td><td>${esc(r.region)}</td><td class="num">${money(r.amount)}</td><td class="num">${r.regional === null ? "—" : Number(r.regional) + (r.final === null ? "" : " + " + Number(r.final))}</td><td>${statusTag(r.status)}</td><td>${account.staff === "auditor" ? "" : `<button class="link" data-row="${i}">Ochish</button>`}</td></tr>`,
+                `<tr><td><b>${esc(r.code)}</b></td><td>${esc(r.title)}</td><td>${esc(r.region)}</td><td class="num">${money(r.amount)}</td><td class="num">${r.regional === null ? "—" : Number(r.regional) + (r.final === null ? "" : " + " + Number(r.final))}</td><td>${statusTag(r.status)}</td><td>${account.staff === "auditor" ? "" : `<button class="link" data-row="${i}">Oçiş</button>`}</td></tr>`,
             ),
             q.rows.length
               ? "Mos ariza topilmadi."
-              : "Hali ariza yuborilmagan. Qabul ochilgach arizalar shu yerda ko‘rinadi.",
+              : "Hali ariza yuborilmagan. Qabul oçilgaç arizalar şu yerda körinadi.",
           );
           all("[data-row]").forEach(
             (b) =>
@@ -445,23 +445,23 @@ const screens = {
         ? tickets
             .map(
               (t, i) =>
-                `<div class="box"><p>${esc(t.phone)}</p><p><b>${esc(t.body)}</b></p><button class="link" data-answer="${i}">Javob yozish</button></div>`,
+                `<div class="box"><p>${esc(t.phone)}</p><p><b>${esc(t.body)}</b></p><button class="link" data-answer="${i}">Javob yoziş</button></div>`,
             )
             .join("")
-        : '<div class="box"><p class="empty">Javob kutayotgan savol yo‘q.</p></div>',
+        : '<div class="box"><p class="empty">Javob kutayotgan savol yöq.</p></div>',
       ready: () =>
         all("[data-answer]").forEach(
           (b) =>
             (b.onclick = () => {
               const t = tickets[b.dataset.answer];
               modal(
-                "Javob yozish",
-                `<p>${esc(t.body)}</p><form><label>Javob<textarea name="reason" required maxlength="5000"></textarea></label>${save("Yuborish")}</form>`,
+                "Javob yoziş",
+                `<p>${esc(t.body)}</p><form><label>Javob<textarea name="reason" required maxlength="5000"></textarea></label>${save("Yuboriş")}</form>`,
               );
               bindModal(async (d) => {
                 await api("answer", { code: t.id, reason: d.reason });
                 dialog.close();
-                toast("Javob foydalanuvchi kabinetiga yuborildi");
+                toast("Javob foydalanuvçi kabinetiga yuborildi");
                 open();
               });
             }),
@@ -471,7 +471,7 @@ const screens = {
   async staff() {
     const { staff } = await api("overview");
     return {
-      html: `<div class="box"><h3>Yangi xodim</h3><form id="add"><div class="grid2">${input("name", "Ism va familiya", "", "text", 'required maxlength="120"')}${input("login", "Login (lotin harflari yoki telefon)", "", "text", 'required autocapitalize="none" autocomplete="off"')}${select("role", "Rol", Object.entries(roles), "office")}</div>${save("Qo‘shish")}<p class="message" role="alert"></p></form></div><div class="box">${table(
+      html: `<div class="box"><h3>Yangi xodim</h3><form id="add"><div class="grid2">${input("name", "Ism va familiya", "", "text", 'required maxlength="120"')}${input("login", "Login (lotin harflari yoki telefon)", "", "text", 'required autocapitalize="none" autocomplete="off"')}${select("role", "Rol", Object.entries(roles), "office")}</div>${save("Qöşiş")}<p class="message" role="alert"></p></form></div><div class="box">${table(
         ["Ism", "Login", "Rol", "Holat", ""],
         staff.map(
           (u) =>
@@ -486,7 +486,7 @@ const screens = {
           async (d) => {
             const v = await api("staffAdd", d);
             await open();
-            reveal(v, "Xodim qo‘shildi");
+            reveal(v, "Xodim qöşildi");
           },
           $("#add .message"),
         );
@@ -496,13 +496,13 @@ const screens = {
   async users() {
     const { users } = await api("overview");
     return {
-      html: `<div class="box"><div class="filters"><input id="find" placeholder="Ism yoki telefon" aria-label="Qidirish"></div>${table(
-        ["Ism", "Telefon", "Ro‘yxatdan o‘tgan", "Holat", ""],
+      html: `<div class="box"><div class="filters"><input id="find" placeholder="Ism yoki telefon" aria-label="Qidiriş"></div>${table(
+        ["Ism", "Telefon", "Röyxatdan ötgan", "Holat", ""],
         users.map(
           (u) =>
             `<tr data-text="${esc((u.name + " " + u.login).toLowerCase())}"><td><b>${esc(u.name)}</b></td><td>${esc(u.login)}</td><td>${when(+u.created)}</td><td>${accountTag(u)}</td><td>${accountButtons(u)}</td></tr>`,
         ),
-        "Hali hech kim ro‘yxatdan o‘tmagan.",
+        "Hali heç kim röyxatdan ötmagan.",
       )}</div>`,
       ready() {
         accountActions();
@@ -519,13 +519,13 @@ const screens = {
   async certs() {
     const { certificates } = await api("overview");
     return {
-      html: `<div class="box"><h3>Yangi hujjat</h3><form id="add"><div class="grid2">${input("holder", "Kimga berildi", "", "text", 'required maxlength="200"')}${select("kind", "Turi", same(["Diplom", "Sertifikat"]))}</div>${save("Kod yaratish")}<p class="message" role="alert"></p></form></div><div class="box">${table(
-        ["Tekshiruv kodi", "Egasi", "Turi", "Holat", ""],
+      html: `<div class="box"><h3>Yangi hujjat</h3><form id="add"><div class="grid2">${input("holder", "Kimga berildi", "", "text", 'required maxlength="200"')}${select("kind", "Turi", same(["Diplom", "Sertifikat"]))}</div>${save("Kod yaratiş")}<p class="message" role="alert"></p></form></div><div class="box">${table(
+        ["Tekşiruv kodi", "Egasi", "Turi", "Holat", ""],
         certificates.map(
           (c) =>
-            `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.holder)}</td><td>${esc(c.kind)}</td><td><span class="tag ${c.valid ? "ok" : "off"}">${c.valid ? "Amal qiladi" : "Bekor qilingan"}</span></td><td><button class="link" data-cert="${esc(c.code)}">${c.valid ? "Bekor qilish" : "Tiklash"}</button></td></tr>`,
+            `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.holder)}</td><td>${esc(c.kind)}</td><td><span class="tag ${c.valid ? "ok" : "off"}">${c.valid ? "Amal qiladi" : "Bekor qilingan"}</span></td><td><button class="link" data-cert="${esc(c.code)}">${c.valid ? "Bekor qiliş" : "Tiklaş"}</button></td></tr>`,
         ),
-        "Hali hujjat berilmagan. Kod yaratilgach, uni saytda istalgan kishi tekshira oladi.",
+        "Hali hujjat berilmagan. Kod yaratilgaç, uni saytda istalgan kişi tekşira oladi.",
       )}</div>`,
       ready() {
         all("[data-cert]").forEach(
@@ -534,7 +534,7 @@ const screens = {
               act(
                 "certToggle",
                 { code: b.dataset.cert },
-                "Hujjat holati o‘zgardi",
+                "Hujjat holati özgardi",
               )),
         );
         bind(
@@ -544,7 +544,7 @@ const screens = {
             await open();
             modal(
               "Hujjat yaratildi",
-              `<p>Tekshiruv kodi</p><p class="secret">${esc(v.code)}</p>`,
+              `<p>Tekşiruv kodi</p><p class="secret">${esc(v.code)}</p>`,
             );
           },
           $("#add .message"),
@@ -555,9 +555,9 @@ const screens = {
   async settings() {
     const { config: c } = await api("overview");
     return {
-      html: `<form class="box" id="conf"><h3>Qabul</h3><div class="grid2">${input("year", "Tanlov yili", c.year, "number", 'required min="2026" max="2100"')}<span></span>${input("open", "Birinchi kun", c.open, "date", "")}${input("close", "Oxirgi kun (shu kun ham kiradi)", c.close, "date", "")}<p class="wide">Qabul kamida 20 kun. Sanalar bo‘sh bo‘lsa, qabul yopiq turadi. Vaqt Toshkent bo‘yicha.</p>
-      <label class="wide">Aloqa va ish vaqti<input name="contact" maxlength="500" value="${esc(c.contact)}"></label><label class="wide">Maxfiylik xabarnomasi<textarea name="privacy" maxlength="5000">${esc(c.privacy)}</textarea></label></div>
-      <h3>Hujjatlar</h3><div class="grid2">${input("nizom", "Tanlov nizomi (https://)", c.docs?.nizom, "url", "")}${input("dastur", "Partiya dasturi (https://)", c.docs?.dastur, "url", "")}${input("shartnoma", "Shartnoma namunasi (https://)", c.docs?.shartnoma, "url", "")}</div>${save("Saqlash")}<p class="message" role="alert"></p></form>`,
+      html: `<form class="box" id="conf"><h3>Qabul</h3><div class="grid2">${input("year", "Tanlov yili", c.year, "number", 'required min="2026" max="2100"')}<span></span>${input("open", "Birinçi kun", c.open, "date", "")}${input("close", "Oxirgi kun (şu kun ham kiradi)", c.close, "date", "")}<p class="wide">Qabul kamida 20 kun. Sanalar böş bölsa, qabul yopiq turadi. Vaqt Toşkent böyiça.</p>
+      <label class="wide">Aloqa va iş vaqti<input name="contact" maxlength="500" value="${esc(c.contact)}"></label><label class="wide">Maxfiylik xabarnomasi<textarea name="privacy" maxlength="5000">${esc(c.privacy)}</textarea></label></div>
+      <h3>Hujjatlar</h3><div class="grid2">${input("nizom", "Tanlov nizomi (https://)", c.docs?.nizom, "url", "")}${input("dastur", "Partiya dasturi (https://)", c.docs?.dastur, "url", "")}${input("shartnoma", "Şartnoma namunasi (https://)", c.docs?.shartnoma, "url", "")}</div>${save("Saqlaş")}<p class="message" role="alert"></p></form>`,
       ready: () =>
         bind(
           $("#conf"),
@@ -566,7 +566,7 @@ const screens = {
               config: { ...d, year: +year, docs: { nizom, dastur, shartnoma } },
             });
             config = await api("state");
-            toast("Sozlamalar saqlandi va saytda ko‘rinadi");
+            toast("Sozlamalar saqlandi va saytda körinadi");
           },
           $("#conf .message"),
         ),
@@ -611,15 +611,15 @@ async function inspect(row, q) {
     q.closed && row.final === null && row.status !== "Rad etildi" && need;
   modal(
     row.code,
-    `${statusTag(row.status)}<h3>${esc(d.title)}</h3><p>${esc(d.grant)} · ${esc(d.region)} · grant ${money(sum.grant)} so‘m, jami ${money(sum.total)} so‘m</p>
-    <details open><summary>Rahbar va jamoa</summary>${list({ surname: "Familiya", name: "Ism", middle: "Otasining ismi", dob: "Tug‘ilgan sana", contribution: "Shaxsiy hissa" }, d)}<p>${esc(v.owner?.phone)}</p>${d.members.map((m) => `<p>${esc(m.phone)} · ${esc(m.role)}</p>`).join("")}</details>
-    <details><summary>Loyiha pasporti</summary>${list({ ...fields, expansion: "Kengaytirish rejasi", previous: "Oldingi ishlar" }, d)}</details>
-    <details><summary>Ish rejasi va ko‘rsatkich</summary>${d.tasks.map((t) => `<div class="panel">${list(task, t)}</div>`).join("")}${list(kpi, d)}</details>
+    `${statusTag(row.status)}<h3>${esc(d.title)}</h3><p>${esc(d.grant)} · ${esc(d.region)} · grant ${money(sum.grant)} söm, jami ${money(sum.total)} söm</p>
+    <details open><summary>Rahbar va jamoa</summary>${list({ surname: "Familiya", name: "Ism", middle: "Otasining ismi", dob: "Tuğilgan sana", contribution: "Şaxsiy hissa" }, d)}<p>${esc(v.owner?.phone)}</p>${d.members.map((m) => `<p>${esc(m.phone)} · ${esc(m.role)}</p>`).join("")}</details>
+    <details><summary>Loyiha pasporti</summary>${list({ ...fields, expansion: "Kengaytiriş rejasi", previous: "Oldingi işlar" }, d)}</details>
+    <details><summary>Iş rejasi va körsatkiç</summary>${d.tasks.map((t) => `<div class="panel">${list(task, t)}</div>`).join("")}${list(kpi, d)}</details>
     <details><summary>Smeta</summary>${d.costs.map((c) => `<div class="panel">${list({ ...cost, funding: "Manba", link: "Vazifa" }, c)}</div>`).join("")}</details>
     ${v.reviews.length ? `<details open><summary>Ekspertlar</summary>${v.reviews.map((r) => `<p>${r.stage === "R" ? "Hududiy" : "Yakuniy"} · ${esc(r.expert)} · ${r.points === null ? "baho kutilmoqda" : Number(r.points) + " ball · " + esc(r.reason)}</p>`).join("")}</details>` : ""}
     ${
       can
-        ? `<form>${select("operation", "Amal", [["assign", "Ekspertlarga yuborish"], ...(v.reviews.length ? [] : [["rejectApp", "Rad etish"]])])}<fieldset id="experts"><legend>${need} ta ekspertni tanlang</legend>${
+        ? `<form>${select("operation", "Amal", [["assign", "Ekspertlarga yuboriş"], ...(v.reviews.length ? [] : [["rejectApp", "Rad etiş"]])])}<fieldset id="experts"><legend>${need} ta ekspertni tanlang</legend>${
             q.experts
               .filter((e) => !done.some((r) => r.expert === e.login))
               .map(
@@ -627,9 +627,9 @@ async function inspect(row, q) {
                   `<label class="check"><input type="checkbox" name="expert" value="${esc(e.login)}">${esc(e.name)}</label>`,
               )
               .join("") ||
-            "<p>Avval “Xodimlar” bo‘limida ekspert qo‘shilishi kerak.</p>"
-          }</fieldset><label><span id="why"></span><textarea name="reason" required maxlength="5000"></textarea></label><label class="check"><input type="checkbox" required>Shaxs, hujjatlar va maxfiylik tekshirildi</label>${save("Tasdiqlash")}</form>`
-        : `<p>${q.closed ? (need ? "" : "Ekspertlar bahosi kutilmoqda.") : "Baholash qabul yopilgandan keyin ochiladi."}</p>`
+            "<p>Avval “Xodimlar” bölimida ekspert qöşilişi kerak.</p>"
+          }</fieldset><label><span id="why"></span><textarea name="reason" required maxlength="5000"></textarea></label><label class="check"><input type="checkbox" required>Şaxs, hujjatlar va maxfiylik tekşirildi</label>${save("Tasdiqlaş")}</form>`
+        : `<p>${q.closed ? (need ? "" : "Ekspertlar bahosi kutilmoqda.") : "Baholaş qabul yopilgandan keyin oçiladi."}</p>`
     }`,
   );
   if (!can) return;
@@ -638,8 +638,8 @@ async function inspect(row, q) {
     const assign = op.value === "assign";
     $("#experts").hidden = !assign;
     $("#why").textContent = assign
-      ? "Ekspert ko‘radigan anonim matn (ism va telefonlarsiz)"
-      : "Rad etish sababi";
+      ? "Ekspert köradigan anonim matn (ism va telefonlarsiz)"
+      : "Rad etiş sababi";
   })();
   bindModal(async (f) => {
     const experts = all("[name=expert]:checked").map((e) => e.value);
@@ -663,12 +663,12 @@ function grade({ code, stage, anonymous }) {
       ? [
           ["Muammo dalillari", 10],
           ["Dasturga moslik", 10],
-          ["Ish rejasi", 10],
+          ["Iş rejasi", 10],
           ["Narx asosi", 10],
         ]
       : [
           ["Natija", 20],
-          ["Yechim", 15],
+          ["Yeçim", 15],
           ["Sinov", 10],
           ["Davomiylik", 10],
           ["Savol-javob", 5],
@@ -679,7 +679,7 @@ function grade({ code, stage, anonymous }) {
       .map(([l, m], j) =>
         select(
           "level" + j,
-          `${l} (${m} ballgacha)`,
+          `${l} (${m} ballgaça)`,
           [
             ["", "Tanlang"],
             ...[0, 1, 2, 3, 4].map((n) => [
@@ -694,7 +694,7 @@ function grade({ code, stage, anonymous }) {
       .replaceAll(
         "<select ",
         "<select required ",
-      )}<label>Asos<textarea name="reason" required maxlength="5000"></textarea></label><label class="check"><input type="checkbox" required>Manfaatlar to‘qnashuvi yo‘q</label>${save("Bahoni tasdiqlash")}</form>`,
+      )}<label>Asos<textarea name="reason" required maxlength="5000"></textarea></label><label class="check"><input type="checkbox" required>Manfaatlar töqnaşuvi yöq</label>${save("Bahoni tasdiqlaş")}</form>`,
   );
   bindModal(async (d) => {
     await api("score", {
@@ -713,17 +713,17 @@ function manage(row) {
   const { code, id, payments = [] } = row;
   const choices = {
     chair: {
-      award: "Bayonnoma asosida grantni tasdiqlash",
-      contract: "Imzolangan shartnomani qayd etish",
-      publish: "Ochiq natijani e’lon qilish",
+      award: "Bayonnoma asosida grantni tasdiqlaş",
+      contract: "Imzolangan şartnomani qayd etiş",
+      publish: "Oçiq natijani eʼlon qiliş",
     },
-    finance: { payment: "To‘lov qaydi", approve: "To‘lovni tasdiqlash" },
-    coordinator: { review: "Hisobotni tasdiqlash" },
-    appeals: { opinion: "Xulosa berish" },
+    finance: { payment: "Tölov qaydi", approve: "Tölovni tasdiqlaş" },
+    coordinator: { review: "Hisobotni tasdiqlaş" },
+    appeals: { opinion: "Xulosa beriş" },
   }[account.staff];
   modal(
     code,
-    `<p style="white-space:pre-wrap">${esc(row.title)}</p>${row.amount ? `<p>${money(row.amount)} so‘m</p>` : ""}${payments.map((p) => `<div class="panel">${esc(p.bank)} · ${p.part}-qism · ${money(p.amount)} so‘m · ${esc(p.proof)} · ${p.paid ? "Tasdiqlandi" : "Kutilmoqda"}</div>`).join("")}<form>${select("operation", "Amal", Object.entries(choices))}<div id="params"></div><label class="check"><input type="checkbox" required>Hujjatlar, roziliklar va xarajatlar tekshirildi</label>${save("Tasdiqlash")}</form>`,
+    `<p style="white-space:pre-wrap">${esc(row.title)}</p>${row.amount ? `<p>${money(row.amount)} söm</p>` : ""}${payments.map((p) => `<div class="panel">${esc(p.bank)} · ${p.part}-qism · ${money(p.amount)} söm · ${esc(p.proof)} · ${p.paid ? "Tasdiqlandi" : "Kutilmoqda"}</div>`).join("")}<form>${select("operation", "Amal", Object.entries(choices))}<div id="params"></div><label class="check"><input type="checkbox" required>Hujjatlar, roziliklar va xarajatlar tekşirildi</label>${save("Tasdiqlaş")}</form>`,
   );
   const op = $("[name=operation]");
   (op.onchange = () => {
@@ -731,16 +731,16 @@ function manage(row) {
     $("#params").innerHTML =
       ({
         award:
-          input("total", "Hay’at soni", "", "number") +
-          input("participants", "Qatnashganlar", "", "number"),
-        publish: input("title", "Ochiq nom", row.title),
+          input("total", "Hayʼat soni", "", "number") +
+          input("participants", "Qatnaşganlar", "", "number"),
+        publish: input("title", "Oçiq nom", row.title),
         payment:
           input("bank", "Bank operatsiyasi raqami") +
           select("part", "Qism", [
             ["1", "1-qism (60%)"],
             ["2", "2-qism (40%)"],
           ]) +
-          input("amount", "Summa, so‘m", "", "number"),
+          input("amount", "Summa, söm", "", "number"),
         approve: input("bank", "Bank operatsiyasi raqami"),
       }[k] || "") +
       (["publish", "approve"].includes(k)
@@ -748,7 +748,7 @@ function manage(row) {
         : input(
             "reason",
             k === "contract"
-              ? "Shartnoma raqami va sanasi"
+              ? "Şartnoma raqami va sanasi"
               : "Asos va hujjat raqami",
           ));
   })();

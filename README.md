@@ -2,7 +2,7 @@
 
 [Ochiq sayt](https://grand-uz.vercel.app) · 2027–2028 tanlovi uchun ishchi versiya
 
-Hisoblar, qoralamalar, arizalar va sozlamalar umumiy bazada saqlanadi va istalgan qurilmadan ko‘rinadi. Qabul sanalarini administrator belgilaydi. Suratlar sun’iy intellekt yordamida yaratilgan, belgi vaqtinchalik. Word va Excel hujjatlari ishchi namuna.
+Hisoblar, qoralamalar, arizalar va sozlamalar umumiy bazada saqlanadi va istalgan qurilmadan ko‘rinadi. Qabul sanalarini administrator belgilaydi. Suratlar sun’iy intellekt yordamida yaratilgan. Word va Excel hujjatlari ishchi namuna.
 
 ## Ishga tushirish
 
@@ -29,7 +29,7 @@ Blob rejimida har bir saqlash butun bazani bitta faylga yozadi. Bu tayyorgarlik 
 
 ## Rasmiy qabulgacha
 
-- Asl logotip, nizom, Dastur, shartnoma, operator, taqvim va aloqa kanallarini tasdiqlash.
+- Nizom, Dastur, shartnoma, operator, taqvim va aloqa kanallarini tasdiqlash.
 - Telefon raqamini SMS orqali tasdiqlash (hozir raqam egasi tekshirilmaydi). Xavfsizlik va maxfiylik tekshiruvi, imtiyozlarni hudud va loyiha bo‘yicha cheklash, shaxsning noyob identifikatori, tiklash jarayoni.
 - Yopiq fayllar ombori, zararli fayllarni tekshirish, serverda besh betli PDF nazorati va to‘liq eksport.
 - Ish kunlari, apellyatsiya muddatlari va qayta hisob, teng ball, majlis bayonnomasi, jadval, xarid, monitoring va yopish jarayonlarini yakunlash. Joriy reyestr shartnoma va bank hujjati raqamlarini saqlaydi.
